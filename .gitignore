@@ -1,0 +1,7 @@
+# Jangan commit fail rahsia atau senarai pelajar
+.env
+.env.*
+*.csv
+supabase/.temp/
+node_modules/
+.DS_Store

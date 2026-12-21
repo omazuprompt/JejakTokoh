@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Ujian Keselamatan (Fasa 0) - Jejak Tokoh</title>
+  <link rel="stylesheet" href="../css/asas.css">
+  <!-- supabase-js v2 dipin, dengan SRI (TRD seksyen 3) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
+          integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="bekas">
+    <h1><img src="../assets/icons/shield-check.svg" alt="" width="28" height="28"> Ujian Keselamatan Fasa 0</h1>
+    <p class="lembut">Halaman ini menyemak bahawa setiap akaun hanya nampak data yang dibenarkan. Ia tidak mengubah apa-apa data.</p>
+
+    <section class="kad">
+      <h2>1. Tanpa log masuk</h2>
+      <p class="lembut">Orang luar yang hanya ada alamat laman tidak sepatutnya dapat apa-apa data.</p>
+      <button id="btnAnon" type="button">Uji tanpa log masuk</button>
+    </section>
+
+    <section class="kad">
+      <h2>2. Log masuk sebagai satu akaun</h2>
+      <form id="borang">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="contoh: ujian.a" required>
+        <label for="katalaluan">Kata laluan</label>
+        <input id="katalaluan" type="password" autocomplete="current-password" required>
+        <button type="submit">Log masuk dan uji</button>
+        <button id="btnKeluar" class="sekunder" type="button">Log keluar</button>
+      </form>
+    </section>
+
+    <section class="kad">
+      <h2>Keputusan</h2>
+      <p id="ringkasan" class="lembut">Belum diuji.</p>
+      <ul id="hasil" class="hasil"></ul>
+    </section>
+  </main>
+  <script type="module" src="../js/ujian-rls.js"></script>
+</body>
+</html>

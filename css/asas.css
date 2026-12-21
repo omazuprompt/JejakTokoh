@@ -1,0 +1,24 @@
+/* Token warna dan tipografi asas (DBD seksyen 3 dan 4) */
+:root {
+  --teal: #0F766E; --teal-gelap: #115E59; --emas: #B45309;
+  --krim: #F7F5EF; --putih: #FFFFFF; --arang: #1F2937; --kelabu: #4B5563;
+  --garis: #D6D3D1; --hijau: #15803D; --merah: #B91C1C;
+  --jejari: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--krim); color: var(--arang); font-size: 16px; line-height: 1.5; }
+.bekas { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin: 0 0 16px; }
+h2 { font-size: 22px; font-weight: 700; margin: 24px 0 8px; }
+.kad { background: var(--putih); border: 1px solid var(--garis); border-radius: var(--jejari); padding: 16px; margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin: 8px 0 4px; }
+input { width: 100%; min-height: 44px; padding: 8px 12px; font-size: 16px; border: 1px solid var(--garis); border-radius: var(--jejari); }
+button { min-height: 44px; padding: 8px 16px; font-size: 16px; font-weight: 600; border-radius: var(--jejari); border: 2px solid var(--teal); background: var(--teal); color: #fff; cursor: pointer; margin: 8px 8px 0 0; }
+button.sekunder { background: var(--putih); color: var(--teal); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--teal-gelap); outline-offset: 2px; }
+.lulus { color: var(--hijau); font-weight: 700; }
+.gagal { color: var(--merah); font-weight: 700; }
+.lembut { color: var(--kelabu); font-size: 14px; }
+ul.hasil { list-style: none; padding: 0; margin: 0; }
+ul.hasil li { padding: 8px 0; border-bottom: 1px solid var(--garis); }

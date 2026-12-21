@@ -1,0 +1,118 @@
+{
+  "versi": "1.0",
+  "sumber": "Modul Al-Falah A+ Pendidikan Islam SPM MRSM (T4 m/s 83-88; T5 m/s 164-166)",
+  "tokoh": [
+    {
+      "id": "T-01", "nama": "Imam Abu Hanifah", "pendek": "Abu Hanifah", "pelajaran": "t4",
+      "ikon": "lightbulb", "warna": "#1D4ED8", "wafat_urutan_masihi": 767,
+      "fakta": {
+        "nama_penuh": ["Nu'man bin Tsabit al-Kufi"],
+        "lahir": ["80 Hijrah di Kufah"],
+        "wafat": ["150 Hijrah"],
+        "kuniyah": ["Abu Hanifah"],
+        "guru": ["Hammad bin Abi Sulaiman", "Ata' bin Yasar", "'Amru bin Dinar"],
+        "murid": ["Abu Yusuf", "Muhammad bin al-Hasan as-Syaibani", "Zufar bin Huzail"],
+        "karya": ["Al-Faraid", "Al-Fiqhu al-Akbar", "Al-A'limu wal-Mutaalim"],
+        "usul": ["Fatwa para sahabat", "Qias", "Istihsan", "Ijmak", "Uruf"],
+        "tersebar": ["Seluruh Asia Tengah dan Eropah"],
+        "tokoh_mazhab": ["Abu al-Hasan al-Karkhi", "A'lauddin al-Kasani", "Ibnu A'bidin", "Muhammad al-Sarkhasi", "Jamaluddin az-Zailai'"],
+        "kesungguhan": ["Mendalami ilmu fiqah kerana ilmu fiqah memerlukan kemahiran dan pertimbangan akal yang mendalam dalam menguasai sesuatu hukum dengan baik"],
+        "keperibadian": ["Sangat memuliakan ilmu pengetahuan", "Kuat beribadah (solat malam, puasa sunat dan selalu khatam Al-Quran)", "Pemurah dan penyayang", "Tidak terpengaruh dengan tawaran pangkat dan kedudukan"]
+      }
+    },
+    {
+      "id": "T-02", "nama": "Imam Malik", "pendek": "Imam Malik", "pelajaran": "t4",
+      "ikon": "book-marked", "warna": "#15803D", "wafat_urutan_masihi": 795,
+      "fakta": {
+        "nama_penuh": ["Malik bin Anas al-Madani"],
+        "lahir": ["93 Hijrah di Madinah"],
+        "wafat": ["179 Hijrah"],
+        "kuniyah": ["Abu Abdullah"],
+        "karya": ["Kitab al-Muwattak"],
+        "usul": ["Amalan penduduk Madinah", "Qias", "Masalihu al-Mursalah"],
+        "tersebar": ["Mesir, Andalus, Tunisia dan Afrika"],
+        "tokoh_mazhab": ["Ibn Rusyd", "Imam Qurtubi", "Abu Bakar Ibn al-'Arabi", "Ibn Abdul Bar", "Syeikh ad-Dusuki"],
+        "kesungguhan": ["Sanggup berpanas terik dan menahan kesejukan demi menuntut ilmu"],
+        "keperibadian": ["Mencintai Rasulullah (tidak sanggup menunggang kuda dalam kota Madinah kerana menghormati jasad Rasulullah yang dimakamkan di sana)", "Berpegang pada prinsip murid mencari guru", "Memuliakan majlis pengajian hadis dengan pakaian bersih dan wangi-wangian", "Sanggup berkorban harta demi menuntut ilmu"]
+      }
+    },
+    {
+      "id": "T-03", "nama": "Imam as-Syafie", "pendek": "Imam Syafie", "pelajaran": "t4",
+      "ikon": "compass", "warna": "#7E22CE", "wafat_urutan_masihi": 820,
+      "fakta": {
+        "nama_penuh": ["Muhammad bin Idris as-Syafie"],
+        "lahir": ["150 Hijrah di Gaza"],
+        "wafat": ["204 Hijrah"],
+        "kuniyah": ["Abu Abdullah"],
+        "guru": ["Imam Malik bin Anas", "Sufian bin Uyainah", "Muslim Khalid az-Zanji"],
+        "karya": ["Al-Risalah", "Al-Umm", "Al-Musnad"],
+        "usul": ["Ijmak", "Qias", "Istidlal"],
+        "tersebar": ["Mesir, Iraq, Parsi, Syiria, Malaysia, China, Indonesia, Brunei, Pakistan dan India"],
+        "tokoh_mazhab": ["Abu Ma'ali al-Juwaini", "Abu Hamid al-Ghazali", "Abu Ishak as-Syairazi", "Yahya bin Syarfu an-Nawawi", "Ibn Hajar al-Haithami"],
+        "kesungguhan": ["Sanggup bermusafir jauh", "Berguru dengan ramai tokoh terkemuka sehingga ke Madinah, Baghdad dan Mesir"],
+        "keperibadian": ["Sanggup tinggal bersama orang Badwi demi menguasai bahasa, kesusasteraan dan budaya Arab", "Sanggup bermusafir jauh demi kecintaan terhadap ilmu", "Berani menegakkan kebenaran ketika difitnah oleh puak Syiah dan berdepan khalifah Harun al-Rashid", "Sangat pemurah kepada fakir miskin walaupun hidup sederhana", "Tinggi sifat wara' dan kuat beribadah"]
+      }
+    },
+    {
+      "id": "T-04", "nama": "Imam Ahmad bin Hanbal", "pendek": "Imam Hanbal", "pelajaran": "t4",
+      "ikon": "shield", "warna": "#B91C1C", "wafat_urutan_masihi": 855,
+      "fakta": {
+        "nama_penuh": ["Ahmad bin Muhammad bin Hambal"],
+        "lahir": ["164 Hijrah di Baghdad"],
+        "wafat": ["241 Hijrah"],
+        "kuniyah": ["Abu Abdullah"],
+        "guru": ["Imam as-Syafie", "Abu Yusuf al-Qadhi", "Ahmad bin Khalid"],
+        "murid": ["Imam Hasan bin Musa", "Imam Hanbal bin Ishak", "Al-Walid bin Muslim"],
+        "karya": ["Al-Musnad", "At-Tarikh", "Al-'Illah"],
+        "usul": ["Fatwa para sahabat", "Qias", "Istishab"],
+        "tersebar": ["Baghdad, Mesir dan Najd"],
+        "tokoh_mazhab": ["Ibnu Qudamah al-Maqdisi", "Abdul Halim Ibnu Taimiyah", "Ibnu Qayyum al-Jauziyah", "Al-Qadhi Abu Ya'la al-Farra'", "Abu Bakar Ghulam al-Hilal"],
+        "kesungguhan": ["Sanggup dipukul dan diseksa dalam penjara pada zaman Khalifah al-Makmun kerana bertegas mempertahankan pendirian Al-Quran bukan makhluk"],
+        "keperibadian": ["Sentiasa menuntut ilmu walaupun telah bergelar imam yang masyhur", "Memiliki sifat pemaaf yang sangat tinggi", "Banyak membaca dan menghafaz Al-Quran sejak berusia 9 tahun", "Kuat beribadah nawafil", "Sanggup dipenjarakan kerana mempertahankan akidah"]
+      }
+    },
+    {
+      "id": "T-05", "nama": "Solehuddin al-Ayubi", "pendek": "Solehuddin", "pelajaran": "t5",
+      "ikon": "castle", "warna": "#C2410C", "wafat_urutan_masihi": 1193,
+      "fakta": {
+        "nama_penuh": ["Yusuf bin Ayyub bin Syazi"],
+        "lahir": ["532 Hijrah"],
+        "wafat": ["589 Hijrah"],
+        "jawatan": ["Pemerintah bagi Kerajaan al-Ayyubiyyah"],
+        "akhlak": ["Menghormati para ulama", "Berani mempertahankan agama", "Prihatin terhadap kebajikan rakyat"],
+        "guru": ["Ali bin al-Hasan bin Hibatullah bin Asakir ad-Damasyqi"],
+        "sumbangan": ["Ketenteraan: membebaskan Baitul Maqdis daripada penguasaan tentera Salib", "Keilmuan: mengembalikan pegangan akidah Ahli Sunnah Wal Jamaah dalam sistem pendidikan", "Pentadbiran: mengubah dewan di istana menjadi hospital al-Bimaristan al-Atiq", "Pentadbiran: menyediakan gedung ubatan supaya ubat diagihkan mengikut gred kepada pesakit"]
+      }
+    },
+    {
+      "id": "T-06", "nama": "Hassan al-Banna", "pendek": "Hassan al-Banna", "pelajaran": "t5",
+      "ikon": "megaphone", "warna": "#0E7490", "wafat_urutan_masihi": 1949,
+      "fakta": {
+        "nama_penuh": ["Hasan bin Ahmad bin Abdul Rahman Muhammad al-Banna"],
+        "lahir": ["25 Syaaban 1323 Hijrah / 14 Oktober 1906 Masihi"],
+        "wafat": ["1368 Hijrah / 12 Februari 1949 Masihi"],
+        "jawatan": ["Mursyidul Am Ikhwanul Muslimin"],
+        "akhlak": ["Memuliakan orang yang warak dan soleh", "Gigih menggerakkan usaha dakwah", "Berlapang dada apabila terdapat perbezaan pandangan"],
+        "guru": ["Ahmad bin Abdul Rahman al-Banna", "Syeikh Muhammad Zahran"],
+        "karya": ["Muzakaratu al-Dakwah wad-Da'iyah", "Risalah al-Ta'alim", "Al-Ma'thurat"],
+        "organisasi": ["Mengasaskan pertubuhan Ikhwanul Muslimin"],
+        "murid": ["Sayyid Qutb", "Hasan al-Hadhaibi", "Yusuf al-Qardhawi", "Mustafa bin Husni as-Siba'i"]
+      }
+    },
+    {
+      "id": "T-07", "nama": "Ahmad Ibrahim", "pendek": "Ahmad Ibrahim", "pelajaran": "t5",
+      "ikon": "scale", "warna": "#475569", "wafat_urutan_masihi": 1999,
+      "fakta": {
+        "nama_penuh": ["Ahmad bin Muhammad Ibrahim"],
+        "lahir": ["15 Mei 1916"],
+        "wafat": ["17 April 1999"],
+        "gelaran": ["Profesor Emeritus Tan Sri Doktor"],
+        "pekerjaan": ["Pensyarah Kuliah Undang-undang di Universiti Islam Antarabangsa Malaysia", "Hakim Mahkamah Rayuan dan Mahkamah Syariah"],
+        "akhlak": ["Suka menyebarkan ilmu", "Menjaga etika keadilan ketika mengendalikan kes perbicaraan"],
+        "pendidikan": ["Victoria Bridge School, Singapura", "Raffles Institution, Singapura", "Raffles College, Singapura", "University of Cambridge"],
+        "karya": ["Undang-undang Keluarga Islam di Malaysia", "Family Law in Malaysia", "Pelopor Jurnal Hukum", "Sistem Undang-undang di Malaysia", "Islamic Law in Malaysia"],
+        "perundangan": ["Anggota Panel Pengasas Kuliah Undang-undang Universiti Islam Antarabangsa Malaysia", "Pengasas dan penggubal enakmen undang-undang Islam (Hudud dan Qisas) Kelantan pada tahun 1991"]
+      }
+    }
+  ]
+}

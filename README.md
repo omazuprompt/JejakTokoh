@@ -1,0 +1,23 @@
+# Jejak Tokoh
+
+Web game ulang kaji tokoh sirah Pendidikan Islam SPM (T4 Pelajaran 21, T5 Pelajaran 17) untuk MRSM Terendak.
+
+- Dokumen perancangan: `docs/01-PRD.md` hingga `docs/06-IPD.md`
+- Status: **Fasa 0 (setup)**. Ikut `PANDUAN-FASA-0.md`.
+- Stack: HTML/CSS/JS biasa (tiada build), GitHub Pages, Supabase (Auth, Postgres + RLS, Edge Functions).
+
+## Struktur
+
+```
+index.html          laman utama (sementara)
+config.js           URL + anon key Supabase (tiada rahsia)
+css/  js/           gaya dan skrip
+data/tokoh.json     kandungan 7 tokoh
+assets/icons/       ikon Lucide (ISC)
+supabase/schema.sql skema + RLS
+supabase/functions/ Edge Functions (Fasa 1)
+scripts/            alat semakan
+ujian/rls.html      halaman ujian keselamatan Fasa 0
+```
+
+Peraturan: jangan commit kunci `service_role`, kata laluan atau senarai pelajar (CSV) ke repo ini.
