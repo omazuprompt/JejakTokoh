@@ -56,6 +56,18 @@ for (const t of data.tokoh ?? []) {
   }
 }
 
+// Senarai fakta_sah() dalam supabase/fasa1.sql mesti sama dengan tokoh.json
+const failSql = join(akar, 'supabase', 'fasa1.sql');
+if (existsSync(failSql)) {
+  const dalamSql = new Set(readFileSync(failSql, 'utf8').match(/'T-0[1-7]\.[a-z_]+'/g)?.map((s) => s.slice(1, -1)));
+  const dalamJson = new Set((data.tokoh ?? []).flatMap((t) => Object.keys(t.fakta ?? {}).map((k) => `${t.id}.${k}`)));
+  const kurang = [...dalamJson].filter((x) => !dalamSql.has(x));
+  const lebih = [...dalamSql].filter((x) => !dalamJson.has(x));
+  if (kurang.length || lebih.length) {
+    ralat.push(`fakta_sah() dalam supabase/fasa1.sql tidak sepadan. Tiada dalam SQL: ${kurang.join(', ') || '-'}. Lebih dalam SQL: ${lebih.join(', ') || '-'}`);
+  }
+}
+
 if (ralat.length) {
   console.error(`GAGAL: ${ralat.length} masalah dalam tokoh.json`);
   for (const r of ralat) console.error('  - ' + r);

@@ -89,19 +89,20 @@ async function ujiLogMasuk(ev) {
   const uid = log.user.id;
   catat(true, `Log masuk berjaya sebagai ${email}`);
 
-  const { data: diri } = await db.from('profiles').select('role, username, kelas_id').eq('id', uid).maybeSingle();
+  const { data: diri } = await db.from('profiles').select('role, username, kelas_id, kebenaran_penjaga').eq('id', uid).maybeSingle();
   if (!diri) { catat(false, 'Baris profiles untuk akaun ini tiada. Jalankan admin-pertama.sql atau seed-ujian.sql.'); tamat(); return; }
   info(`Role: ${diri.role}`);
 
   if (diri.role === 'admin') await ujiAdmin(db);
-  else await ujiPelajar(db, uid);
+  else if (diri.role === 'guru') await ujiGuru(db, uid);
+  else await ujiPelajar(db, uid, diri);
 
   await db.auth.signOut();
   info('Sesi ujian sudah dilog keluar.');
   tamat();
 }
 
-async function ujiPelajar(db, uid) {
+async function ujiPelajar(db, uid, diri) {
   const { data: prof, error } = await db.from('profiles').select('id');
   catat(!error && prof.every((p) => p.id === uid), `profiles: nampak ${prof?.length ?? 0} baris, semuanya milik sendiri`);
   for (const t of TABLE_PELAJAR) {
@@ -124,6 +125,33 @@ async function ujiPelajar(db, uid) {
   catat(!!up.error || up.data.length === 0, 'Cuba ubah XP sendiri: ' + (up.error || up.data.length === 0 ? 'ditolak' : 'BERJAYA (bahaya)'));
   const kl = await db.from('kelas').insert({ nama: 'Cubaan', tingkatan: 4, tahun: 2026 });
   catat(!!kl.error, 'Cuba cipta kelas: ' + (kl.error ? 'ditolak' : 'BERJAYA (bahaya)'));
+  const fn = await db.functions.invoke('admin-import-pengguna', { body: { role: 'pelajar', baris: [] } });
+  catat(!!fn.error, 'Cuba panggil function admin-import-pengguna: ' + (fn.error ? 'ditolak' : 'BERJAYA (bahaya)'));
+  // Ujian 1.8: pelajar tanpa kebenaran penjaga tidak boleh simpan sesi
+  if (!diri.kebenaran_penjaga) {
+    const ss = await db.rpc('simpan_sesi', { p_permainan: 'siapa_aku', p_skop: 't4', p_jumlah: 5, p_betul: 5, p_tempoh: 60, p_keputusan: [] });
+    catat(!!ss.error, 'Tanpa kebenaran penjaga, panggil simpan_sesi terus: ' + (ss.error ? 'ditolak server' : 'BERJAYA (bahaya)'));
+  } else {
+    info('Akaun ini sudah ada kebenaran penjaga, jadi ujian simpan_sesi tanpa kebenaran dilangkau.');
+  }
+}
+
+async function ujiGuru(db, uid) {
+  const { data: kelas } = await db.from('kelas').select('id, nama, guru_id');
+  const kelasSaya = new Set((kelas ?? []).filter((k) => k.guru_id === uid).map((k) => k.id));
+  catat((kelas ?? []).every((k) => kelasSaya.has(k.id)), `kelas: nampak ${kelas?.length ?? 0}, semuanya kelas sendiri`);
+  const { data: prof } = await db.from('profiles').select('id, kelas_id');
+  const asing = (prof ?? []).filter((p) => p.id !== uid && !kelasSaya.has(p.kelas_id)).length;
+  catat(asing === 0, `profiles: nampak ${prof?.length ?? 0}, ${asing} daripada kelas lain`);
+  const { data: sesi } = await db.from('sesi_main').select('user_id');
+  const idKelas = new Set((prof ?? []).map((p) => p.id));
+  catat((sesi ?? []).every((r) => idKelas.has(r.user_id)), `sesi_main: ${sesi?.length ?? 0} baris, semuanya pelajar kelas sendiri`);
+  const r = await bacaTanpaBocor(db, 'log_audit');
+  catat(r.bil === 0, `log_audit: ${r.ditolak ? 'ditolak server' : r.bil + ' baris'} (sepatutnya tiada)`);
+  const kl = await db.from('kelas').insert({ nama: 'Cubaan', tingkatan: 4, tahun: 2026 });
+  catat(!!kl.error, 'Cuba cipta kelas: ' + (kl.error ? 'ditolak' : 'BERJAYA (bahaya)'));
+  const fn = await db.functions.invoke('admin-import-pengguna', { body: { role: 'guru', baris: [{ username: 'guru.palsu', nama_penuh: 'X', kelas: '' }] } });
+  catat(!!fn.error, 'Cuba cipta akaun guru: ' + (fn.error ? 'ditolak' : 'BERJAYA (bahaya)'));
 }
 
 async function ujiAdmin(db) {

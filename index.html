@@ -3,13 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F766E">
   <title>Jejak Tokoh</title>
+  <link rel="icon" href="assets/icons/compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/asas.css">
+  <link rel="stylesheet" href="css/app.css">
+  <!-- supabase-js v2 dipin, dengan SRI (TRD seksyen 3) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"
+          integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7"
+          crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <main class="bekas">
-    <h1><img src="assets/icons/compass.svg" alt="" width="28" height="28"> Jejak Tokoh</h1>
-    <p>Sistem sedang dibina. Log masuk akan dibuka pada Fasa 1.</p>
-  </main>
+  <div id="app">
+    <main class="bekas"><p class="lembut">Memuatkan...</p></main>
+  </div>
+  <noscript><p class="bekas">Jejak Tokoh perlukan JavaScript. Sila aktifkan JavaScript dalam browser.</p></noscript>
+  <script>
+    // Jika library Supabase disekat (contoh rangkaian sekolah), tunjuk mesej jelas
+    window.addEventListener('load', function () {
+      if (!window.supabase) {
+        document.getElementById('app').textContent = 'Tidak dapat memuatkan sistem. Semak sambungan internet, atau rangkaian sekolah mungkin menyekat cdn.jsdelivr.net.';
+      }
+    });
+  </script>
 </body>
 </html>
