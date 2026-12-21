@@ -43,13 +43,13 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 ## 5. Senarai Task Terperinci
 
 ### Fasa 0: Setup
-- [ ] 0.1 Cipta repo GitHub `jejak-tokoh`, aktifkan GitHub Pages (branch `main`, root). Struktur: `index.html`, `config.js`, `css/`, `js/`, `data/tokoh.json`, `assets/icons/`, `supabase/schema.sql`, `supabase/functions/`.
-- [ ] 0.2 Cipta projek Supabase (region Singapura) dan konfigurasi Auth mengikut BSD seksyen 6 langkah 2 (matikan sign up, matikan confirm email, JWT 3600, minimum password 8, semak rate limits).
-- [ ] 0.3 Tulis `supabase/schema.sql` daripada BSD seksyen 3 dan 4 (table, fungsi bantu, `revoke` dan `grant`, RLS). Jalankan dalam SQL Editor.
-- [ ] 0.4 Cipta akaun admin pertama dan baris `profiles` (BSD seksyen 6 langkah 4).
-- [ ] 0.5 Salin Lampiran A.3 ke `data/tokoh.json`. Tambah skrip semakan ringkas (JavaScript) yang gagal jika `fakta_id` tidak sepadan regex atau ada kategori di luar senarai A.1.
-- [ ] 0.6 Salin ikon Lucide yang digunakan (`lightbulb`, `book-marked`, `compass`, `shield`, `castle`, `megaphone`, `scale`, `flame`, dan ikon UI) sebagai SVG dalam `assets/icons/`.
-- [ ] 0.7 Ujian RLS awal dengan dua akaun ujian (A dan B) melalui kod: A tidak boleh baca `profiles`, `sesi_main` B.
+- [x] 0.1 Cipta repo GitHub `jejak-tokoh`, aktifkan GitHub Pages (branch `main`, root). Struktur: `index.html`, `config.js`, `css/`, `js/`, `data/tokoh.json`, `assets/icons/`, `supabase/schema.sql`, `supabase/functions/`.
+- [x] 0.2 Cipta projek Supabase (region Singapura) dan konfigurasi Auth mengikut BSD seksyen 6 langkah 2 (matikan sign up, matikan confirm email, JWT 3600, minimum password 8, semak rate limits).
+- [x] 0.3 Tulis `supabase/schema.sql` daripada BSD seksyen 3 dan 4 (table, fungsi bantu, `revoke` dan `grant`, RLS). Jalankan dalam SQL Editor.
+- [x] 0.4 Cipta akaun admin pertama dan baris `profiles` (BSD seksyen 6 langkah 4).
+- [x] 0.5 Salin Lampiran A.3 ke `data/tokoh.json`. Tambah skrip semakan ringkas (JavaScript) yang gagal jika `fakta_id` tidak sepadan regex atau ada kategori di luar senarai A.1.
+- [x] 0.6 Salin ikon Lucide yang digunakan (`lightbulb`, `book-marked`, `compass`, `shield`, `castle`, `megaphone`, `scale`, `flame`, dan ikon UI) sebagai SVG dalam `assets/icons/`.
+- [x] 0.7 Ujian RLS awal dengan dua akaun ujian (A dan B) melalui kod: A tidak boleh baca `profiles`, `sesi_main` B.
 
 ### Fasa 1: Auth dan Urus Pelajar (F-01, F-02, F-13)
 - [ ] 1.1 Bina skrin S-01 Log Masuk (F-01) mengikut AFD dan DBD. Tukar `username` kepada email dalaman sebelum panggil Auth. Sahkan domain `.invalid` diterima. Jika tidak, tukar kepada `@example.org` di seluruh projek.
@@ -136,7 +136,7 @@ Langkah asas (untuk pemilik, bantuan AI coding tool untuk bahagian kod):
 | Milestone | Tarikh sasaran (DD/MM/YYYY) | Pemilik | Status |
 |-----------|-----------------------------|---------|--------|
 | 6 dokumen siap dan disahkan | 21/12/2026 | Pemilik + Claude | Siap draf |
-| Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Belum |
+| Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Fasa 0 siap 21/12 |
 | Fasa 2: game individu pertama boleh dimain | 26/12/2026 | Pemilik + AI coding tool | Belum |
 | Fasa 3: Mod Kumpulan diuji di projektor | 27/12/2026 | Pemilik | Belum |
 | Semua fungsi Wajib lulus ujian | 28/12/2026 | Pemilik | Belum |
