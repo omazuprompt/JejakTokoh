@@ -30,18 +30,39 @@ function balas(req: Request, status: number, body: unknown): Response {
 type Pemanggil = { id: string; role: 'admin' | 'guru' | 'pelajar'; username: string };
 async function sahkanPemanggil(req: Request, db: SupabaseClient): Promise<Pemanggil | null> {
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
-  if (!token) return null;
+  if (!token) { console.warn('sahkanPemanggil: tiada token Authorization'); return null; }
   const { data, error } = await db.auth.getUser(token);
-  if (error || !data?.user) return null;
+  if (error || !data?.user) {
+    console.warn('sahkanPemanggil: token ditolak oleh Auth', error?.status, error?.message);
+    return null;
+  }
   // Role dibaca daripada table profiles, bukan metadata JWT
-  const { data: p } = await db.from('profiles').select('id, role, username, aktif').eq('id', data.user.id).maybeSingle();
-  if (!p || !p.aktif || (p.role !== 'admin' && p.role !== 'guru')) return null;
+  const { data: p, error: eProfil } = await db.from('profiles').select('id, role, username, aktif').eq('id', data.user.id).maybeSingle();
+  if (eProfil) { console.error('sahkanPemanggil: gagal baca profiles', eProfil.code, eProfil.message); return null; }
+  if (!p || !p.aktif || (p.role !== 'admin' && p.role !== 'guru')) {
+    console.warn('sahkanPemanggil: bukan admin/guru aktif', data.user.id, p?.role ?? 'tiada profil');
+    return null;
+  }
   return { id: p.id, role: p.role, username: p.username };
+}
+// Kunci rahsia: utamakan kunci jenis baharu (sb_secret_...), kemudian kunci lama service_role.
+function kunciRahsia(): string | undefined {
+  const baru = Deno.env.get('SUPABASE_SECRET_KEYS');
+  if (baru) {
+    if (baru.startsWith('sb_secret_')) return baru;
+    try {
+      const obj = JSON.parse(baru);
+      if (typeof obj === 'string') return obj;
+      const nilai = obj?.default ?? Object.values(obj ?? {}).find((v) => typeof v === 'string');
+      if (typeof nilai === 'string' && nilai) return nilai;
+    } catch { /* format tidak dikenali, cuba kunci lama */ }
+  }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || undefined;
 }
 function klienAdmin(): SupabaseClient {
   const url = Deno.env.get('SUPABASE_URL');
-  const kunci = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!url || !kunci) throw new Error('SUPABASE_URL atau SUPABASE_SERVICE_ROLE_KEY tiada dalam env function');
+  const kunci = kunciRahsia();
+  if (!url || !kunci) throw new Error('SUPABASE_URL atau kunci rahsia (SUPABASE_SECRET_KEYS / SUPABASE_SERVICE_ROLE_KEY) tiada dalam env function');
   return createClient(url, kunci, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 async function audit(db: SupabaseClient, actor: string, tindakan: string, sasaran: string) {
