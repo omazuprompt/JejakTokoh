@@ -1,28 +1,67 @@
-// S-04 Laman Utama Pelajar. Versi Fasa 1: sambutan dan sekatan kebenaran penjaga.
-// Misi harian dan butang main ditambah dalam Fasa 2 dan 4.
+// S-04 Laman Utama Pelajar (F-09 asas): XP, level, streak, butang Main.
+// Misi harian Ulang Kaji (F-08) ditambah dalam Fasa 4.
 import { db, logKeluar } from '../db.js';
-import { h, ikon } from '../ui.js';
+import { h, ikon, sibuk } from '../ui.js';
+import { bacaTertunda, cubaHantarSemula } from '../sesi.js';
+
+export const XP_SETIAP_LEVEL = 200; // BSD 7.1: level = 1 + floor(jumlah_xp / 200)
+
+/** Kotak sekatan untuk pelajar tanpa kebenaran penjaga (AFD Journey log masuk pertama). */
+export function blokBelumAktif() {
+  return h('section', { class: 'kad amaran', role: 'alert' },
+    h('h2', {}, ikon('lock', 22), ' Akaun belum diaktifkan'),
+    h('p', {}, 'Sila jumpa guru. Akaun anda akan diaktifkan selepas sekolah menerima borang kebenaran ibu bapa atau penjaga.'),
+    h('div', { class: 'baris-butang' },
+      h('a', { href: '#/privasi', class: 'butang sekunder' }, 'Notis Privasi'),
+      h('button', { type: 'button', class: 'sekunder', onclick: logKeluar }, 'Log keluar')));
+}
+
+/** Kad statistik XP, level (dengan bar ke level seterusnya) dan streak. */
+export function kadStatistik(stat) {
+  const xp = stat?.jumlah_xp ?? 0;
+  const level = stat?.level ?? 1;
+  const dalamLevel = xp % XP_SETIAP_LEVEL;
+  return h('section', { class: 'kad' },
+    h('div', { class: 'statistik' },
+      h('div', {}, h('span', { class: 'nombor' }, xp), h('span', {}, 'XP')),
+      h('div', {}, h('span', { class: 'nombor' }, level), h('span', {}, 'Level')),
+      h('div', {}, h('span', { class: 'streak' }, ikon('flame', 26, 'Streak'), h('span', { class: 'nombor emas' }, stat?.streak_semasa ?? 0)), h('span', {}, 'hari berturut'))),
+    h('div', { class: 'bar-level', role: 'progressbar', 'aria-label': 'XP ke level seterusnya',
+      'aria-valuemin': '0', 'aria-valuemax': String(XP_SETIAP_LEVEL), 'aria-valuenow': String(dalamLevel) },
+    h('span', { style: `width:${(dalamLevel / XP_SETIAP_LEVEL) * 100}%` })),
+    h('p', { class: 'lembut tengah' }, `${XP_SETIAP_LEVEL - dalamLevel} XP lagi ke Level ${level + 1}`));
+}
 
 export async function paparUtama(bekas, { profil }) {
   bekas.append(h('h1', {}, `Assalamualaikum, ${profil.nama_paparan}`));
+  if (!profil.kebenaran_penjaga) { bekas.append(blokBelumAktif()); return; }
 
-  if (!profil.kebenaran_penjaga) {
-    bekas.append(h('section', { class: 'kad amaran', role: 'alert' },
-      h('h2', {}, ikon('lock', 22), ' Akaun belum diaktifkan'),
-      h('p', {}, 'Sila jumpa guru. Akaun anda akan diaktifkan selepas sekolah menerima borang kebenaran ibu bapa atau penjaga.'),
-      h('div', { class: 'baris-butang' },
-        h('a', { href: '#/privasi', class: 'butang sekunder' }, 'Notis Privasi'),
-        h('button', { type: 'button', class: 'sekunder', onclick: logKeluar }, 'Log keluar'))));
-    return;
+  // Keputusan sesi yang belum sempat dihantar (rangkaian terputus sebelum ini)
+  const tertunda = bacaTertunda(profil.id);
+  if (tertunda) {
+    const butang = h('button', { type: 'button' }, ikon('rotate-ccw', 18), 'Cuba Lagi');
+    const kad = h('section', { class: 'kad amaran' },
+      h('h2', {}, ikon('wifi-off', 22), ' Keputusan belum dihantar'),
+      h('p', {}, `Sesi ${tertunda.ringkasan.betul} / ${tertunda.ringkasan.jumlah} betul belum disimpan kerana sambungan terputus.`),
+      butang);
+    butang.addEventListener('click', async () => {
+      await sibuk(butang, () => cubaHantarSemula(profil.id), 'Menghantar...');
+      location.hash = '#/main/keputusan';
+    });
+    bekas.append(kad);
   }
 
-  const { data: stat } = await db.from('statistik_pelajar').select('jumlah_xp, level, streak_semasa').eq('user_id', profil.id).maybeSingle();
+  const { data: stat } = await db.from('statistik_pelajar')
+    .select('jumlah_xp, level, streak_semasa, jumlah_sesi').eq('user_id', profil.id).maybeSingle();
+  bekas.append(kadStatistik(stat));
+
+  const baru = !stat?.jumlah_sesi;
   bekas.append(
-    h('section', { class: 'kad statistik' },
-      h('div', {}, h('span', { class: 'nombor' }, stat?.jumlah_xp ?? 0), h('span', {}, 'XP')),
-      h('div', {}, h('span', { class: 'nombor' }, stat?.level ?? 1), h('span', {}, 'Level')),
-      h('div', {}, ikon('flame', 24), h('span', { class: 'nombor emas' }, stat?.streak_semasa ?? 0), h('span', {}, 'hari'))),
     h('section', { class: 'kad' },
-      h('h2', {}, 'Mari mula sesi pertama'),
-      h('p', {}, 'Permainan sedang disiapkan dan akan dibuka tidak lama lagi.')));
+      h('h2', {}, baru ? 'Mari mula sesi pertama' : 'Jom ulang kaji'),
+      h('p', {}, baru
+        ? 'Baca Kad Tokoh dahulu, atau terus cuba Siapa Aku? dan Padan Fakta. Setiap sesi hanya beberapa minit.'
+        : `Anda sudah selesai ${stat.jumlah_sesi} sesi. Main sekali hari ini untuk kekalkan streak.`),
+      h('a', { href: '#/main', class: 'butang penuh besar' }, ikon('zap', 22), 'Main'),
+      h('a', { href: '#/tokoh', class: 'butang sekunder penuh' }, ikon('layers', 20), 'Kad Tokoh')));
 }

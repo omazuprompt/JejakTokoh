@@ -15,7 +15,7 @@ export async function paparDashboardGuru(bekas, { profil }) {
       profil.role === 'admin' ? kadMenu('#/admin/guru-kelas', 'settings', 'Urus Guru & Kelas', 'Cipta kelas dan akaun guru.') : null,
       kadMenu('', 'trophy', 'Mod Kumpulan', '', false),
       kadMenu('', 'chart-column', 'Laporan Kelas', '', false),
-      kadMenu('', 'layers', 'Kad Tokoh', '', false)));
+      kadMenu('#/tokoh', 'layers', 'Kad Tokoh', 'Fakta 7 tokoh untuk diguna semasa mengajar.')));
 
   // Ringkasan kelas (RLS: guru nampak kelas sendiri, admin nampak semua)
   const [{ data: kelas, error }, { data: pelajar }] = await Promise.all([

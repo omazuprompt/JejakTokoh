@@ -3,7 +3,7 @@
 Web game ulang kaji tokoh sirah Pendidikan Islam SPM (T4 Pelajaran 21, T5 Pelajaran 17) untuk MRSM Terendak.
 
 - Dokumen perancangan: `docs/01-PRD.md` hingga `docs/06-IPD.md`
-- Status: Fasa 0 siap (21/12/2026). Fasa 1 siap dan diuji pemilik (24/12/2026). Seterusnya Fasa 2.
+- Status: Fasa 0 siap (21/12/2026). Fasa 1 siap dan diuji pemilik (24/12/2026). **Fasa 2 (Kad Tokoh, Siapa Aku?, Padan Fakta)**: kod siap, ikut `PANDUAN-FASA-2.md`.
 - Stack: HTML/CSS/JS biasa (tiada build), GitHub Pages, Supabase (Auth, Postgres + RLS, Edge Functions).
 
 ## Struktur
@@ -17,6 +17,7 @@ assets/icons/       ikon Lucide (ISC)
 supabase/schema.sql skema + RLS
 supabase/functions/ Edge Functions (Fasa 1)
 scripts/            alat semakan
+tests/              ujian unit penjana soalan (jalankan: node --test)
 ujian/rls.html      halaman ujian keselamatan Fasa 0
 ```
 

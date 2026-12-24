@@ -11,6 +11,10 @@ import { paparDashboardGuru } from './skrin/dashboard-guru.js';
 import { paparUrusPelajar } from './skrin/urus-pelajar.js';
 import { paparUrusGuruKelas } from './skrin/urus-guru-kelas.js';
 import { paparAkanDatang } from './skrin/akan-datang.js';
+import { paparKadTokoh, paparButiranTokoh } from './skrin/kad-tokoh.js';
+import { paparPilihPermainan } from './skrin/pilih-permainan.js';
+import { paparPermainan } from './skrin/permainan.js';
+import { paparKeputusan } from './skrin/keputusan.js';
 
 const SEMUA = ['admin', 'guru', 'pelajar'];
 const GURU = ['admin', 'guru'];
@@ -22,6 +26,11 @@ const LALUAN = {
   'utama':             { peranan: ['pelajar'], papar: paparUtama, tajuk: 'Utama' },
   'profil':            { peranan: SEMUA, papar: paparProfil, tajuk: 'Profil' },
   'akan-datang':       { peranan: SEMUA, papar: paparAkanDatang, tajuk: 'Akan Datang' },
+  'tokoh':             { peranan: SEMUA, papar: paparKadTokoh, tajuk: 'Kad Tokoh' },
+  'tokoh/butiran':     { peranan: SEMUA, papar: paparButiranTokoh, tajuk: 'Butiran Tokoh' },
+  'main':              { peranan: ['pelajar'], papar: paparPilihPermainan, tajuk: 'Main' },
+  'main/sesi':         { peranan: ['pelajar'], papar: paparPermainan, tajuk: 'Permainan', fokus: true },
+  'main/keputusan':    { peranan: ['pelajar'], papar: paparKeputusan, tajuk: 'Keputusan' },
   'guru':              { peranan: GURU, papar: paparDashboardGuru, tajuk: 'Dashboard' },
   'guru/pelajar':      { peranan: GURU, papar: paparUrusPelajar, tajuk: 'Urus Pelajar' },
   'admin/guru-kelas':  { peranan: ['admin'], papar: paparUrusGuruKelas, tajuk: 'Urus Guru & Kelas' },
@@ -56,7 +65,7 @@ async function navigasi() {
   if (laluan === 'log-masuk' && profil?.aktif) { location.hash = lamanUtamaUntuk(profil); return; }
 
   document.title = `${def.tajuk} - Jejak Tokoh`;
-  const kandungan = h('main', { id: 'kandungan', class: profil && !def.awam && profil.role !== 'pelajar' ? 'bekas lebar' : 'bekas', tabindex: '-1' });
+  const kandungan = h('main', { id: 'kandungan', class: profil && !def.awam && profil.role !== 'pelajar' ? 'bekas lebar' : (def.fokus ? 'bekas fokus' : 'bekas'), tabindex: '-1' });
   akar.replaceChildren(...binaKerangka(profil, laluan, def), kandungan);
   try {
     await def.papar(kandungan, { param, profil });
@@ -72,7 +81,8 @@ function pautan(href, label, namaIkon, aktif) {
 }
 
 function binaKerangka(profil, laluan, def) {
-  if (def.awam || !profil || laluan === 'tukar-kata-laluan') {
+  // Skrin permainan: tiada menu supaya pelajar tidak tertekan keluar tanpa sengaja
+  if (def.awam || !profil || laluan === 'tukar-kata-laluan' || def.fokus) {
     return [h('header', { class: 'kepala' }, h('div', { class: 'jenama' }, ikon('compass', 24), 'Jejak Tokoh'))];
   }
   if (profil.role === 'pelajar') {
@@ -81,8 +91,8 @@ function binaKerangka(profil, laluan, def) {
       h('header', { class: 'kepala' }, h('div', { class: 'jenama' }, ikon('compass', 24), 'Jejak Tokoh')),
       h('nav', { class: 'nav-bawah', 'aria-label': 'Menu utama' },
         pautan('#/utama', 'Utama', 'house', laluan === 'utama'),
-        pautan(dd('Kad Tokoh'), 'Kad Tokoh', 'layers', false),
-        pautan(dd('Main'), 'Main', 'zap', false),
+        pautan('#/tokoh', 'Kad Tokoh', 'layers', laluan.startsWith('tokoh')),
+        pautan('#/main', 'Main', 'zap', laluan.startsWith('main')),
         pautan(dd('Papan Markah'), 'Markah', 'trophy', false),
         pautan('#/profil', 'Profil', 'user', laluan === 'profil')),
     ];
@@ -92,6 +102,7 @@ function binaKerangka(profil, laluan, def) {
     h('nav', { class: 'nav-atas', 'aria-label': 'Menu guru' },
       pautan('#/guru', 'Dashboard', 'house', laluan === 'guru'),
       pautan('#/guru/pelajar', 'Urus Pelajar', 'users', laluan === 'guru/pelajar'),
+      pautan('#/tokoh', 'Kad Tokoh', 'layers', laluan.startsWith('tokoh')),
       profil.role === 'admin' ? pautan('#/admin/guru-kelas', 'Guru & Kelas', 'settings', laluan === 'admin/guru-kelas') : null,
       pautan('#/profil', 'Profil', 'user', laluan === 'profil'),
       h('button', { type: 'button', class: 'sekunder kecil', onclick: logKeluar }, ikon('log-out', 18), 'Log keluar')))];
