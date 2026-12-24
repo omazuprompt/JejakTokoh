@@ -179,20 +179,9 @@ Semua table baharu: RLS aktif, `grant select` kepada `authenticated` mengikut po
 | Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
 |-------|-------|-------|------|---------|-----------------------|
 | user_id | uuid (rujuk profiles.id, on delete cascade) | ya | PK | - | - |
-| nama_samaran | text | ya | tidak | - | 3 hingga 16 aksara, huruf, nombor, ruang. Disaring senarai perkataan larangan. Ditapis guru (boleh reset) |
 | kelas_watak | text | ya | tidak | 'penuntut' | Dari senarai tetap |
 | rupa | jsonb | ya | tidak | '{}' | `{"gaya":"a","warna_pakaian":"#1E3A5F","aksesori":["tongkat"]}`. Setiap kunci dan nilai disahkan RPC dari senarai tetap |
 | updated_at | timestamptz | ya | tidak | now() | - |
-
-### `kedudukan_dunia` (Feature: F-20) [baharu v1.2]
-| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
-|-------|-------|-------|------|---------|-----------------------|
-| user_id | uuid (rujuk profiles.id, on delete cascade) | ya | PK | - | - |
-| kawasan | text | ya | tidak | 'kota' | ID kawasan dari senarai tetap |
-| x, z | real | ya | tidak | 0 | Dihadkan kepada sempadan dunia |
-| emote | text | tidak | tidak | null | ID emote dari senarai tetap |
-| emote_pada | timestamptz | tidak | tidak | null | Had 1 setiap 5 saat |
-| updated_at | timestamptz | ya | tidak | now() | Had simpan 1 setiap 20 saat (disemak RPC) |
 
 ### SQL skema (ringkas, untuk dijalankan dalam SQL Editor)
 
@@ -303,8 +292,7 @@ create table public.log_audit (
 | ujian_kelas | R semua. Tulis melalui RPC `buka_ujian` | R kelas sendiri. Tulis melalui RPC `buka_ujian` | R kelas sendiri |
 | ujian_kunci | tiada akses langsung (RPC sahaja) | tiada akses langsung | tiada akses langsung |
 | ujian_keputusan | R semua | R pelajar kelas sendiri | R rekod sendiri. Tulis melalui RPC `jawab_ujian` |
-| watak | R semua. Reset nama samaran melalui RPC | R pelajar kelas sendiri. Reset nama samaran | R sendiri; rakan sekelas hanya melalui `rakan_dunia()`. Tulis melalui RPC |
-| kedudukan_dunia | R semua | R kelas sendiri | Sendiri sahaja melalui RPC; rakan melalui `rakan_dunia()` |
+| watak | R semua | R pelajar kelas sendiri | R sendiri. Tulis melalui RPC |
 | teroka_kemajuan | R semua | R pelajar kelas sendiri | R rekod sendiri. Tulis melalui RPC `simpan_teroka` |
 
 ### RLS dan kebenaran (SQL)
@@ -399,10 +387,8 @@ Pernyataan di atas perlu diuji pada Fasa 0 (dijalankan dan diuji dengan dua akau
 | `jawab_ujian(p_jenis text, p_jawapan jsonb, p_tempoh int)` | R-03 | Sahkan pelajar aktif, berkebenaran, ujian kelasnya dibuka, belum pernah jawab jenis itu. Set ditentukan oleh `kelas.tingkatan`. Sahkan setiap `item_id` milik set itu, setiap item dijawab sekali, `pilihan` 0 hingga 3 atau null (tidak dijawab). Kira skor dengan `ujian_kunci`, simpan, pulang `{skor, jumlah}` sahaja |
 | `buka_ujian(p_kelas uuid, p_jenis text, p_buka boolean)` | R-02 (kelas sendiri), R-01 | Buka atau tutup ujian, tulis `log_audit` |
 | `simpan_teroka(p_tokoh text, p_peringkat int)` | R-03 | Berkebenaran sahaja. `peringkat_siap = greatest(sedia ada, p_peringkat)`, `selesai_pada` jika peringkat terakhir |
-| `simpan_watak(p_nama text, p_rupa jsonb)` | R-03 | Sahkan setiap nilai dari senarai tetap, aksesori berkunci disemak dengan XP dan lencana, nama samaran disaring |
+| `simpan_watak(p_rupa jsonb)` | R-03 | Sahkan setiap nilai dari senarai tetap, aksesori berkunci disemak dengan XP dan lencana |
 | `tukar_kelas(p_kelas text)` | R-03 | Sahkan syarat (level atau Perjalanan Tokoh selesai) |
-| `simpan_kedudukan(p_kawasan text, p_x real, p_z real, p_emote text)` | R-03 | Had kadar, had sempadan, emote dari senarai tetap |
-| `rakan_dunia()` | R-03 | Pulang watak dan kedudukan rakan sekelas aktif 7 hari (maks 40): nama samaran, kelas, rupa, kawasan, x, z, emote terkini. Tiada username atau nama penuh |
 | `laporan_kekeliruan(p_kelas uuid)` | R-02 (kelas sendiri), R-01 | Agregat `kekeliruan`: (tokoh betul, tokoh dipilih, kategori, jumlah kiraan, bilangan pelajar). Pasangan dengan kurang daripada 3 pelajar disembunyikan dalam jadual teratas |
 | `laporan_ujian(p_kelas uuid default null)` | R-02 (kelas sendiri), R-01 (null = semua kelas) | Per pelajar (ID rawak tanpa nama untuk eksport): skor pra, skor pasca, beza. Ringkasan: n, purata, sisihan piawai, % meningkat. Per soalan: % betul pra dan pasca |
 

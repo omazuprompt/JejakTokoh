@@ -50,7 +50,7 @@ Sasaran disemak semula 24/12/2026: tarikh 31/12/2026 tidak lagi mengikat. Sasara
 | 4 | Garis Masa, Ulang Kaji Pintar, streak, level, lencana penuh, papan markah kelas | F-06, F-08, F-09, F-11 | Misi harian muncul, fakta salah muncul semula pada hari berikutnya (diuji dengan ubah `due_date`), papan markah kelas betul | 10 hingga 12 jam | Januari 2027 (minggu 1) |
 | 3B | Pindah ke Vite + Netlify, PWA asas (manifest, service worker, ikon app) | F-21 | Push ke GitHub auto-deploy ke Netlify; app boleh dipasang; semua ujian Fasa 0 hingga 2 masih lulus | 4 hingga 6 jam | Selepas Fasa 2B |
 | 4B | Dunia Jejak RPG: Kota Penuntut, 7 kawasan tokoh, Perjalanan Tokoh (teka dahulu), cipta watak, Bayang Keliru, Rantaian Ilmu | F-16, F-17, F-18, F-19 | Pelajar log masuk terus ke dunia, cipta watak, lengkapkan quest satu tokoh di telefon | 40 hingga 70 jam | Januari hingga Februari 2027 |
-| 4C | Rakan sekelas async, emote, tukar kelas, sprite akhir pemilik | F-19, F-20 | Pelajar nampak rakan sekelas sahaja; emote dari senarai tetap; tiada teks bebas | 15 hingga 25 jam | Sebelum Ujian Pra, atau semasa tempoh penggunaan |
+| 4C | Tukar kelas, hiasan berkunci XP, sprite akhir pemilik | F-19 | Kelas baharu dibuka bila syarat dipenuhi; hiasan berkunci ditolak server jika syarat tidak cukup | 8 hingga 12 jam | Sebelum Ujian Pra, atau semasa tempoh penggunaan |
 | 5 | Laporan guru dan eksport CSV, termasuk tab Kekeliruan (matriks 7x7) dan Pra dan Pasca; Benar atau Salah jika ada masa | F-12, F-14 (laporan), F-15 (laporan), F-07 (jika sempat) | Guru nampak fakta lemah, pasangan tokoh dikelirukan, perbandingan pra dan pasca, eksport CSV selamat dan tanpa nama | 8 hingga 10 jam | Januari 2027 (minggu 3) |
 | 6 | Ujian penuh, perbaiki bug, ujian beban 40 pelajar, buang data ujian, deploy produksi, import 300 pelajar, latihan guru | semua | Sistem live, 300 akaun, nota serahan | 6 hingga 10 jam | Sebelum Ujian Pra (awal sesi 2027) |
 | 7 | Kajian (bukan coding): Ujian Pra, tempoh penggunaan 4 hingga 6 minggu, Ujian Pasca, eksport data, bantuan menulis laporan pertandingan | F-14, F-15 | Laporan impak dengan data sebenar | ikut kalendar sekolah | Sesi 2027 |
@@ -114,11 +114,11 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 - [ ] 3B.3 Manifest, ikon app, service worker (cache aset sahaja). Uji pasang di Android, iPhone, desktop.
 - [ ] 3B.4 Ulang ujian E2E Fasa 2 di URL Netlify.
 
-### Fasa 4C: Rakan sekelas, emote, kelas (F-19, F-20) [v1.2]
-- [ ] 4C.1 Table `watak`, `kedudukan_dunia`, RPC `simpan_watak`, `tukar_kelas`, `simpan_kedudukan`, `rakan_dunia`, grant `service_role`.
-- [ ] 4C.2 Papar rakan sekelas (query setiap 30 saat, gerak licin antara kedudukan), emote.
-- [ ] 4C.3 Guru: reset nama samaran di S-14.
-- [ ] 4C.4 Ujian: pelajar tidak nampak kelas lain; emote palsu ditolak; nama samaran larangan ditolak; aksesori berkunci ditolak server.
+### Fasa 4C: Kelas dan hiasan (F-19) [v1.2]
+- [ ] 4C.1 RPC `tukar_kelas`, senarai hiasan berkunci XP dan lencana dalam `simpan_watak`.
+- [ ] 4C.2 S-26 Tukar Kelas, hiasan dalam S-25.
+- [ ] 4C.3 Pasang sprite akhir pemilik untuk setiap kelas.
+- [ ] 4C.4 Ujian: hiasan berkunci dan kelas tanpa syarat ditolak server.
 
 ### Fasa 4B: Dunia Jejak RPG, Mod Teroka dan Rantaian Ilmu (F-16 hingga F-19)
 - [ ] 4B.0 Dunia 3D dari prototaip: Kota Penuntut, laluan, 7 kawasan tokoh, kamera orang ketiga, HUD, Mod Ringkas 2D, kualiti automatik.
@@ -168,8 +168,6 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 | Kunci ujian | Pelajar cuba baca `ujian_kunci` melalui API | Tiada akses |
 | Kekeliruan (F-14) | Jawab salah dengan sengaja dalam Padan Fakta | Baris `kekeliruan` dengan tokoh dipilih bertambah; jawapan betul tidak merekod apa-apa |
 | Laporan tanpa nama | Eksport CSV Pra dan Pasca | Tiada username atau nama dalam fail |
-| Rakan dunia (F-20) | Pelajar kelas A panggil `rakan_dunia` dan baca `watak` terus | Hanya rakan kelas A, tiada username, akses terus ke table ditolak |
-| Emote dan nama samaran | Hantar emote ID palsu, teks panjang, atau nama samaran larangan | Ditolak server |
 | PWA | Pasang, log keluar, buka semula | Tiada data pelajar lain dalam cache; log masuk diperlukan |
 | Prestasi dunia | Buka S-24 di telefon Android pertengahan | 30 FPS atau lebih, atau kualiti turun automatik |
 
@@ -215,7 +213,7 @@ Revisi: pusingan semakan selepas Fasa 2 (rasa game) dan selepas Fasa 4. Add-on (
 | Skop bertambah (F-14 hingga F-17) | Masa siap lebih panjang | Fasa 2B diutamakan kerana bergantung kepada data dari hari pertama. 4B boleh ditangguh tanpa menjejaskan kajian pra dan pasca |
 | Ujian Pra dijalankan lewat (selepas pelajar bermain) | Garis dasar tidak sah, perbandingan lemah | Sekatan Main di S-04 semasa ujian dibuka; guru buka ujian pada hari pertama |
 | Soalan pra dan pasca sama | Peningkatan sebahagiannya kerana kenal soalan | Tiada maklum balas jawapan semasa Ujian Pra, susunan pilihan dikocok, jarak 4 hingga 6 minggu. Nyatakan had ini dalam laporan pertandingan |
-| Skop RPG besar (F-18 hingga F-21) | Masa siap jauh lebih panjang | Fasa 2B tetap dahulu. Dunia boleh dilancar tanpa F-20; sistem 2D tetap boleh dipakai jika 4B lewat |
+| Skop RPG besar (F-18 hingga F-21) | Masa siap jauh lebih panjang | Fasa 2B tetap dahulu. Dunia boleh dilancar tanpa F-19 (kelas dan hiasan); sistem 2D tetap boleh dipakai jika 4B lewat |
 | Sprite lewat atau tidak konsisten | Watak nampak tidak siap | Watak sementara dijana kod; sprite ditukar tanpa ubah logik |
 | Kredit Netlify habis | Site dijeda sehingga bulan depan | Pantau kredit; GitHub Pages sebagai sandaran segera |
 | Isu hak cipta gaya Ragnarok | Masalah dalam pertandingan | Nama, logo, kelas dan seni original sahaja |

@@ -102,7 +102,6 @@ Semua angka di bawah perlu disahkan di dokumentasi rasmi Supabase dan GitHub pad
 | Edge Function invocations | Import 300 akaun dipecah kepada kelompok 50 supaya tidak timeout. | Function idempotent mengikut username. |
 | GitHub Pages | Repo awam pada pelan percuma. | Tiada rahsia dalam repo. Hanya `anon` key. |
 | Netlify (1000 kredit sebulan) [v1.2] | Bandwidth 20 kredit setiap GB (dokumentasi rasmi, April 2026), deploy dan build juga makan kredit. Had keras: site dijeda jika habis | Saiz muatan pertama game sasaran di bawah 10 MB; PWA cache aset; kurangkan deploy produksi (kerja harian di branch preview). Pantau penggunaan kredit mingguan |
-| Supabase Realtime (percuma) [v1.2] | 200 sambungan serentak, 100 mesej sesaat, 2 juta mesej sebulan. Kedudukan masa nyata 300 pelajar melebihi had bulanan | Tidak digunakan untuk kedudukan. F-20 menggunakan query berkala (setiap 30 saat) ke table `kedudukan_dunia` |
 
 ## 8. Integrasi
 
@@ -131,7 +130,6 @@ Soalan terbuka:
 
 - **Seni bina:** dunia 3D (three.js) ialah lapisan di atas sistem sedia ada. Auth, RLS, RPC, XP, kemajuan dan game sedia ada tidak berubah. Laman Utama pelajar menjadi dunia 3D; skrin 2D kekal untuk telefon lemah, Ujian Pra dan aksesibiliti.
 - **Watak:** sprite 2D (billboard) dalam dunia 3D, 4 hingga 8 arah dengan frame berjalan. Lapisan warna untuk penyesuaian. Sprite disediakan pemilik (tool AI gambar atau artist). Sementara itu watak ringkas dijana kod digunakan.
-- **Multiplayer async:** setiap pelajar menyimpan kedudukan dan rupa watak secara berkala (paling kerap setiap 30 saat, dan semasa keluar). Klien membaca kedudukan rakan sekelas setiap 30 saat. Emote dihantar melalui RPC dengan ID dari senarai tetap dan had kadar. Tiada teks bebas.
 - **Prestasi:** sasaran 30 FPS di telefon Android pertengahan. Kualiti turun automatik. Tiada WebGL: versi 2D.
 - **Keselamatan PWA:** service worker hanya cache fail dari origin sendiri (HTML, JS, CSS, sprite, `tokoh.json`). Tiada cache respons Supabase. Versi cache ditukar setiap release.
 - **Kebolehcapaian:** semua quest dan game boleh dibuka melalui menu 2D juga, bukan hanya dengan berjalan.
