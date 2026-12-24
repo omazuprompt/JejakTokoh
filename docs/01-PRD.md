@@ -1,6 +1,6 @@
 # PRD: Jejak Tokoh (nama kerja, boleh tukar)
 
-Tarikh: 21/12/2026 (dikemas kini 24/12/2026) | Versi: 1.1 | Pemilik: Guru Pendidikan Islam, MRSM Terendak
+Tarikh: 21/12/2026 (dikemas kini 24/12/2026) | Versi: 1.2 | Pemilik: Guru Pendidikan Islam, MRSM Terendak
 
 ## 1. Overview
 
@@ -56,7 +56,11 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 | F-12 | Laporan guru & eksport CSV | Aktiviti, XP dan purata markah setiap pelajar, serta senarai fakta paling lemah mengikut kelas. | R-02, R-01 | Penting | Guru tahu apa perlu diajar semula |
 | F-14 | Peta Kekeliruan | Setiap jawapan salah merekod tokoh yang dipilih pelajar. Guru melihat pasangan tokoh dan fakta yang paling kerap dikelirukan (jadual dan matriks 7x7), serta eksport CSV. | R-02, R-01 | Wajib | Guru tahu apa yang dikelirukan, bukan sekadar apa yang salah |
 | F-15 | Ujian Pra dan Pasca | Set soalan tetap (T4: 20 soalan, T5: 15 soalan) yang sama untuk semua pelajar. Guru buka dan tutup ujian bagi kelas. Markah dikira di server. Laporan perbandingan pra dan pasca, eksport CSV tanpa nama. | R-03, R-02, R-01 | Wajib | Bukti impak yang terukur untuk laporan dan pertandingan |
-| F-16 | Mod Teroka dan Peta Jejak | Peta Jejak memaparkan tokoh di sepanjang laluan zaman. Setiap tokoh ada Perjalanan 5 peringkat (Biodata, Guru dan murid, Karya, Asas dan sumbangan, Keperibadian). Setiap peringkat bermula dengan soalan "teka dahulu", kemudian fakta didedahkan. Bintang kemajuan setiap tokoh. | R-03 | Penting | Pelajar boleh belajar tokoh baharu tanpa nota, sebelum diuji |
+| F-16 | Mod Teroka (dalam Dunia Jejak, F-18) | Peta Jejak 2D kini menjadi sandaran sahaja; laluan utama ialah Dunia Jejak 3D (F-18). Tokoh di sepanjang laluan zaman. Setiap tokoh ada Perjalanan 5 peringkat (Biodata, Guru dan murid, Karya, Asas dan sumbangan, Keperibadian). Setiap peringkat bermula dengan soalan "teka dahulu", kemudian fakta didedahkan. Bintang kemajuan setiap tokoh. | R-03 | Penting | Pelajar boleh belajar tokoh baharu tanpa nota, sebelum diuji |
+| F-18 | Dunia Jejak (RPG 3D) | Dunia 3D yang diteroka dengan berjalan. Pelajar bermula sebagai Penuntut di Kota Penuntut. Setiap tokoh ialah kawasan dengan bangunan dan NPC tanpa wajah. Quest = Perjalanan Tokoh dan mini-game sedia ada. "Pertarungan" = kuiz menentang Bayang Keliru. Menjadi Laman Utama pelajar; Laman Utama 2D kekal sebagai sandaran telefon lemah dan semasa Ujian Pra. | R-03 | Penting | Pengalaman bermain yang mendorong pelajar meneroka sendiri |
+| F-19 | Watak dan Kelas | Cipta watak: kelas permulaan Penuntut, gaya dan warna pakaian, aksesori. Tukar kelas (nama original bertema ilmu) pada level atau pencapaian tertentu. Hiasan dibuka dengan XP. Tiada muat naik gambar. | R-03 | Penting | XP ada kegunaan yang menarik; identiti pelajar dalam dunia |
+| F-20 | Rakan Sekelas (multiplayer async) | Watak rakan sekelas muncul di dunia pada kedudukan terakhir mereka (nama samaran, kelas, aksesori), dikemas kini berkala. Emote dan frasa siap sahaja. TIADA chat bebas. Hanya rakan dalam kelas yang sama. | R-03 | Penting | Rasa bermain bersama tanpa risiko chat dan tanpa kos server masa nyata |
+| F-21 | PWA | Boleh dipasang di telefon dan desktop, aset game di-cache untuk muatan pantas. Data pelajar tidak di-cache. | R-03, R-02 | Penting | Rasa seperti app sebenar tanpa app store |
 | F-17 | Rantaian Ilmu | Rajah interaktif hubungan guru dan murid antara tokoh T4, diambil daripada fakta dalam modul. Pelajar menemui sambungan dengan menjawab soalan. Hanya sambungan yang disahkan guru dipaparkan. | R-03, R-02 | Penting | Pelajar faham empat imam mazhab saling berkait |
 | F-13 | Notis privasi, kebenaran penjaga, retention & padam data | Notis privasi ringkas. Guru tandakan kebenaran penjaga sudah diterima. Pelajar tanpa kebenaran tidak boleh main. Padam akaun dan data mengikut tempoh retention. | R-01, R-02, R-03 | Wajib | Pematuhan asas PDPA untuk data pelajar bawah umur |
 
@@ -70,6 +74,10 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 - Soalan KBAT dan iktibar daripada nota (versi 1 fokus ingatan fakta tokoh).
 - UI untuk guru mengedit soalan atau fakta. Kandungan diubah melalui fail `tokoh.json` oleh pembangun.
 - Tokoh atau pelajaran lain selain dua pelajaran di atas.
+- Nama, logo, watak, seni atau nama kelas daripada game sedia ada (contoh Ragnarok Online). Genre RPG dibenarkan, identiti mesti original.
+- Chat bebas antara pelajar, sama ada teks atau suara.
+- Multiplayer masa nyata (kedudukan serentak) dalam versi ini. Boleh dipertimbang kemudian dengan kos bulanan.
+- Pertarungan PvP atau keganasan grafik. "Pertarungan" ialah kuiz.
 - Peta geografi tepat. Peta Jejak ialah laluan bergambar mengikut zaman, dan hanya memaparkan nama tempat yang ada dalam modul.
 - Analisis statistik lanjutan (contoh ujian-t) dalam sistem. Sistem mengeluarkan CSV untuk dianalisis dalam Excel atau SPSS.
 - Fakta baharu daripada sumber lain dalam Mod Teroka atau Rantaian Ilmu. Ayat penghubung dibenarkan, fakta baharu tidak.
@@ -88,6 +96,10 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 - F-15 siap bila guru membuka Ujian Pra, pelajar menjawab sekali sahaja tanpa melihat jawapan betul, markah dikira di server, dan laporan menunjukkan purata pra, purata pasca dan perbezaan bagi pelajar yang menjawab kedua-duanya.
 - F-16 siap bila pelajar boleh melengkapkan Perjalanan satu tokoh di telefon, kemajuan tersimpan, dan bintang di Peta Jejak dikemas kini.
 - F-17 siap bila rajah memaparkan semua sambungan yang disahkan dan setiap sambungan merujuk fakta dalam `tokoh.json`.
+- F-18 siap bila pelajar log masuk terus ke Dunia Jejak, berjalan dari Kota Penuntut ke kawasan tokoh, membuka quest, dan kemajuan tersimpan; telefon lemah mendapat versi 2D.
+- F-19 siap bila pelajar mencipta watak, pilihan tersimpan di server, dan hiasan berkunci hanya boleh dipakai apabila syarat XP dipenuhi (disemak server).
+- F-20 siap bila pelajar nampak watak rakan sekelas sahaja (bukan kelas lain), boleh menghantar emote dari senarai tetap, dan tiada medan teks bebas.
+- F-21 siap bila app boleh dipasang (Add to Home Screen) di Android, iPhone dan desktop Chrome, dan dibuka semula dengan pantas.
 - F-13 siap bila pelajar tanpa kebenaran penjaga ditolak oleh server (bukan sekadar disorok di skrin), notis privasi boleh dibuka daripada skrin log masuk, dan guru boleh memadam akaun.
 - Penting: F-06, F-08, F-09, F-11, F-12, F-16, F-17 siap bila setiap satu berfungsi mengikut AFD dan ujian dalam IPD lulus.
 
@@ -114,10 +126,13 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 7. Adakah sekolah memerlukan kebenaran tambahan (selain borang penjaga sedia ada) untuk menggunakan data agregat tanpa nama dalam laporan pertandingan? Perlu disahkan dengan pengetua.
 8. Adakah "Abu Yusuf" (murid Imam Abu Hanifah) dan "Abu Yusuf al-Qadhi" (guru Imam Ahmad) dalam modul orang yang sama? Sambungan ini dalam Rantaian Ilmu menunggu pengesahan.
 9. Tarikh mula sesi persekolahan 2027 dan tempoh penggunaan sebelum Ujian Pasca (cadangan 4 hingga 6 minggu).
+10. Siapa menghasilkan sprite watak (tool AI gambar atau artist), dan siapa pemilik hak gambar rujukan? Logo dan nama game lain mesti dibuang.
+11. Nama kelas muktamad (cadangan: Penuntut, Muhaddith, Faqih, Penjaga, Pengembara, Ahli Falak, Tukang).
 
 ## 10. Changelog
 
 | Tarikh | Perubahan |
 |--------|-----------|
 | 21/12/2026 | Versi 1.0 dicipta daripada jawapan pemilik dan nota Modul Al-Falah A+ |
+| 24/12/2026 | Versi 1.2: tambah F-18 Dunia Jejak RPG 3D, F-19 Watak dan Kelas, F-20 Rakan Sekelas async, F-21 PWA. Hosting berpindah ke Netlify (pelan berbayar pemilik). Identiti original, tiada chat bebas |
 | 24/12/2026 | Versi 1.1: tambah F-14 Peta Kekeliruan, F-15 Ujian Pra dan Pasca, F-16 Mod Teroka dan Peta Jejak, F-17 Rantaian Ilmu. Aliran Teroka, Uji, Ulang. Sasaran pertandingan inovasi 2027 |

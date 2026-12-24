@@ -22,7 +22,9 @@ Frontend statik (vanilla HTML/CSS/JavaScript, ES modules, tanpa build tool) di-h
 | Backend (admin) | Supabase Edge Functions (Deno) | Cipta, reset dan padam akaun | `service_role` hanya wujud di persekitaran function |
 | Database | Supabase Postgres | Data pelajar, sesi, kemajuan | Perlu RLS dan query laporan, ramai pengguna serentak. Google Sheets ditolak sebab hash kata laluan lemah, tiada RLS dan had serentak Apps Script. |
 | Auth | Supabase Auth (email/password dengan email dalaman palsu) | Log masuk | Hash kata laluan (bcrypt) dan JWT dikendalikan platform, bukan kod sendiri |
-| Hosting | GitHub Pages | Hos frontend | Percuma, HTTPS automatik |
+| Hosting | Netlify (pelan berbayar pemilik, 1000 kredit sebulan), disambung ke repo GitHub [v1.2] | Hos frontend, auto-deploy setiap push | Pemilik sudah melanggan. GitHub Pages kekal sebagai sandaran |
+| Game 3D | three.js (dipin, dalam repo) + Vite (build) [v1.2] | Dunia Jejak, watak, kamera | Vite diperlukan apabila kod game besar; Netlify menjalankan build |
+| PWA | Web App Manifest + service worker (vite-plugin-pwa atau tulisan sendiri) [v1.2] | Pasang di telefon dan desktop, cache aset | Cache aset statik sahaja; panggilan Supabase tidak di-cache |
 | Storan fail | Tiada | - | Tiada upload. Ikon ialah SVG dalam repo. |
 | Notifikasi | Tiada | - | Di luar skop |
 
@@ -99,6 +101,8 @@ Semua angka di bawah perlu disahkan di dokumentasi rasmi Supabase dan GitHub pad
 | Saiz database dan trafik | Sesi kecil dan data teks. 300 pelajar jauh di bawah had biasa. | Pantau penggunaan dalam dashboard sekali sebulan. |
 | Edge Function invocations | Import 300 akaun dipecah kepada kelompok 50 supaya tidak timeout. | Function idempotent mengikut username. |
 | GitHub Pages | Repo awam pada pelan percuma. | Tiada rahsia dalam repo. Hanya `anon` key. |
+| Netlify (1000 kredit sebulan) [v1.2] | Bandwidth 20 kredit setiap GB (dokumentasi rasmi, April 2026), deploy dan build juga makan kredit. Had keras: site dijeda jika habis | Saiz muatan pertama game sasaran di bawah 10 MB; PWA cache aset; kurangkan deploy produksi (kerja harian di branch preview). Pantau penggunaan kredit mingguan |
+| Supabase Realtime (percuma) [v1.2] | 200 sambungan serentak, 100 mesej sesaat, 2 juta mesej sebulan. Kedudukan masa nyata 300 pelajar melebihi had bulanan | Tidak digunakan untuk kedudukan. F-20 menggunakan query berkala (setiap 30 saat) ke table `kedudukan_dunia` |
 
 ## 8. Integrasi
 
@@ -106,7 +110,7 @@ Tiada integrasi luar (tiada email, WhatsApp, payment).
 
 ## 9. Deployment & Environment
 
-- Repo GitHub (nama cadangan `jejak-tokoh`). Deploy melalui GitHub Pages daripada branch `main`.
+- Repo GitHub. Deploy produksi melalui Netlify (branch produksi ditetapkan oleh pemilik di dashboard Netlify), dengan `netlify.toml` dalam repo (arahan build, folder output, header keselamatan seperti CSP). GitHub Pages kekal sebagai sandaran. [v1.2]
 - Satu projek Supabase (region Singapura). Pembolehubah dalam frontend hanya `SUPABASE_URL` dan `SUPABASE_ANON_KEY` dalam fail `config.js` (kunci anon memang awam dan dilindungi RLS).
 - Pemilik akaun GitHub dan Supabase ialah pemilik projek. Rancang cara serah kepada sekolah jika perlu (tambah guru lain sebagai collaborator atau pindah organisasi).
 - Dua persekitaran jika sempat: projek Supabase ujian dan produksi. Jika tidak sempat, guna satu projek dan padam akaun ujian sebelum dilancarkan.
@@ -122,3 +126,12 @@ Soalan terbuka:
 1. Adakah ada keperluan hosting data di dalam Malaysia oleh pihak MARA atau sekolah? Jika ya, Supabase mungkin tidak sesuai.
 2. Siapa pemilik akaun Supabase dan GitHub secara rasmi untuk jangka panjang?
 3. Had Auth per IP semasa (lihat seksyen 7).
+
+## 11. Kemas kini 1.2: Dunia Jejak RPG (24/12/2026)
+
+- **Seni bina:** dunia 3D (three.js) ialah lapisan di atas sistem sedia ada. Auth, RLS, RPC, XP, kemajuan dan game sedia ada tidak berubah. Laman Utama pelajar menjadi dunia 3D; skrin 2D kekal untuk telefon lemah, Ujian Pra dan aksesibiliti.
+- **Watak:** sprite 2D (billboard) dalam dunia 3D, 4 hingga 8 arah dengan frame berjalan. Lapisan warna untuk penyesuaian. Sprite disediakan pemilik (tool AI gambar atau artist). Sementara itu watak ringkas dijana kod digunakan.
+- **Multiplayer async:** setiap pelajar menyimpan kedudukan dan rupa watak secara berkala (paling kerap setiap 30 saat, dan semasa keluar). Klien membaca kedudukan rakan sekelas setiap 30 saat. Emote dihantar melalui RPC dengan ID dari senarai tetap dan had kadar. Tiada teks bebas.
+- **Prestasi:** sasaran 30 FPS di telefon Android pertengahan. Kualiti turun automatik. Tiada WebGL: versi 2D.
+- **Keselamatan PWA:** service worker hanya cache fail dari origin sendiri (HTML, JS, CSS, sprite, `tokoh.json`). Tiada cache respons Supabase. Versi cache ditukar setiap release.
+- **Kebolehcapaian:** semua quest dan game boleh dibuka melalui menu 2D juga, bukan hanya dengan berjalan.

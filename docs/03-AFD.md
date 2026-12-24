@@ -30,6 +30,9 @@ Pelajar log masuk, tukar kata laluan kali pertama, jawab Ujian Pra jika guru mem
 | S-20 | Urus Ujian | R-02, R-01 | F-15 | Buka atau tutup Ujian Pra dan Pasca bagi setiap kelas, lihat bilangan pelajar yang sudah menjawab | `ujian_kelas`, `ujian_keputusan` (kiraan) |
 | S-21 | Peta Jejak | R-03 | F-16 | Laluan tokoh mengikut zaman, bintang kemajuan setiap tokoh, pintu ke Perjalanan, Kad Tokoh dan Rantaian Ilmu | `tokoh.json`, `teroka_kemajuan`, `kemajuan_fakta` |
 | S-22 | Perjalanan Tokoh | R-03 | F-16 | 5 peringkat: teka dahulu, kemudian fakta didedahkan | `tokoh.json`; RPC `simpan_teroka` |
+| S-24 | Dunia Jejak | R-03 | F-18, F-20 | Dunia 3D: watak pelajar, rakan sekelas, kawasan tokoh, HUD (XP, level, misi, menu, emote). Laman Utama pelajar | `tokoh.json`, `statistik_pelajar`, `watak`, `kedudukan_dunia` |
+| S-25 | Cipta / Ubah Watak | R-03 | F-19 | Pilih gaya, warna, aksesori; aksesori berkunci dengan syarat XP | `watak`, `statistik_pelajar` |
+| S-26 | Tukar Kelas | R-03 | F-19 | Pilih kelas baharu apabila syarat dipenuhi | RPC `tukar_kelas` |
 | S-23 | Rantaian Ilmu | R-03, R-02 | F-17 | Rajah guru dan murid tokoh T4. Pelajar membuka sambungan dengan menjawab soalan | `data/rantaian.json` |
 
 ## 3. Key User Journeys
@@ -192,3 +195,24 @@ Ujian Pra/Pasca (F-15):
 ## 8. Notifikasi & Automasi
 
 Tiada notifikasi luar. Dalam aplikasi sahaja: mesej "Anda ada 8 fakta untuk diulang kaji hari ini" di S-04, dan pop-up lencana di S-09.
+
+## 9. Kemas kini 1.2: Dunia Jejak RPG (24/12/2026)
+
+### Journey: Hari pertama dalam dunia (R-03)
+1. Log masuk, tukar kata laluan, S-25 Cipta Watak (kelas Penuntut, pilih warna dan gaya).
+2. S-24: watak muncul di Kota Penuntut. NPC penjaga (tanpa wajah) memberi quest pengenalan: berjalan ke papan tanda, buka Kad Tokoh pertama.
+3. Ikut laluan ke kawasan tokoh pertama. Masuk kawasan, panel quest: Perjalanan Tokoh (S-22), Kad Tokoh (S-06) atau game (S-07).
+4. Selesai, kembali ke S-24 dengan XP dikemas kini. Rakan sekelas kelihatan di sekitar dunia.
+
+### Journey: Bayang Keliru
+- Di laluan, makhluk "Bayang Keliru" (bentuk abstrak, bukan manusia atau haiwan) menghalang jalan. Sentuh untuk "bertarung": 3 soalan daripada fakta lemah pelajar (Leitner). Menang: laluan terbuka, XP. Kalah: Bayang hilang, fakta dijadualkan semula. Jawapan direkod seperti sesi biasa (termasuk kekeliruan F-14).
+
+### Navigasi pelajar (mengganti seksyen 5 untuk R-03)
+- Laman Utama = S-24. HUD atas: XP, level, misi. Butang menu: Watak (S-25), Kad Tokoh, Main, Papan Markah, Profil. Butang emote.
+- Jika telefon tiada WebGL atau pelajar memilih "Mod Ringkas": S-04 2D.
+- Semasa Ujian Pra dibuka dan belum dijawab: S-24 dikunci, S-19 dipaparkan.
+
+### Peraturan
+- Emote dari senarai tetap (contoh: Assalamualaikum, Jom quest, Tahniah, Terima kasih, lambai, tepuk). Had 1 emote setiap 5 saat.
+- Rakan yang kelihatan: kelas yang sama sahaja, aktif dalam 7 hari terakhir, maksimum 40.
+- Tukar kelas: dibuka pada Level 5 atau selepas semua Perjalanan Tokoh T4 selesai (perlu disahkan pemilik).

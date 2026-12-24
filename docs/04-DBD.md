@@ -91,3 +91,12 @@ Kontras teks pada latar sekurang-kurangnya 4.5:1. Semua kombinasi di atas dipili
 ## 8. Rujukan
 
 Tiada rujukan visual diberi. Palette di atas ialah cadangan sesuai sektor sekolah dan nuansa pendidikan Islam yang tenang. Pemilik boleh beri logo MRSM atau warna sekolah dan DBD akan dikemas kini.
+
+## 9. Kemas kini 1.2: Gaya Dunia Jejak (24/12/2026)
+
+- **Dunia:** 3D dengan bentuk licin dan lembut (bukan low-poly bersegi), warna cerah, langit biru, kabus jauh. Rujukan: prototaip `prototaip/dunia.html` versi tanah licin.
+- **Watak pelajar:** gaya chibi anime 2D (rujukan gambar pemilik: 6 kelas dengan pandangan depan, sisi, belakang). Pakaian sopan; watak perempuan bertudung. Kelas dan senjata dilembutkan untuk konteks sekolah (tongkat, kitab, perisai, busur; tiada belati atau darah).
+- **Identiti original:** tiada logo, nama atau watak dari game lain. Gambar rujukan pemilik yang mengandungi logo Ragnarok hanya dijadikan rujukan gaya; logo tidak digunakan.
+- **Tokoh:** tetap tiada visual manusia. Kawasan tokoh = bangunan, kubah berwarna tokoh, ikon simbol. NPC ialah penjaga bertudung atau berhud tanpa wajah, bukan tokoh.
+- **Bayang Keliru:** bentuk abstrak berasap ungu kelabu, tidak menakutkan.
+- **HUD:** guna token warna dan komponen sedia ada (kad putih separa telus, butang teal), sasaran sentuh 44px.
