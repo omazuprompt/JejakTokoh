@@ -32,7 +32,12 @@ const LANGIT = new THREE.Color('#BFE3F2');
 adegan.background = LANGIT;
 adegan.fog = new THREE.Fog(LANGIT, 35, 110);
 
-const kamera = new THREE.PerspectiveCamera(55, 1, 0.1, 300);
+const kamera3d = new THREE.PerspectiveCamera(55, 1, 0.1, 300);
+// 2.5D: kamera ortografik dari atas serong (isometrik), sudut tetap seperti game RPG klasik
+const kameraIso = new THREE.OrthographicCamera(-10, 10, 10, -10, 1, 500);
+const ZUM_ISO = 17; // separuh tinggi pandangan (unit dunia)
+let modIso = false;
+let kamera = kamera3d;
 
 // Cahaya: langit + matahari petang yang lembut
 adegan.add(new THREE.HemisphereLight('#DDF1FF', '#5E7F3A', 1.15));
@@ -86,13 +91,13 @@ function tinggiTanah(x, z) {
   let y = tinggiAsas(x, z) * (0.25 + 0.75 * rata);
   y -= (1 - lancar(1.5, 4.5, dSungai)) * 1.2; // dasar sungai
   const r = Math.hypot(x, z);
-  y += Math.max(0, r - 52) ** 1.35 * 0.35; // bukit tinggi di pinggir dunia
+  y += Math.min(16, Math.max(0, r - 52) ** 1.35 * 0.35); // bukit di pinggir dunia (dihadkan supaya kamera 2.5D tidak terlindung)
   return y;
 }
 
 // ---------- Tanah ----------
-const SAIZ = 150;
-const geoTanah = new THREE.PlaneGeometry(SAIZ, SAIZ, 90, 90).rotateX(-Math.PI / 2);
+const SAIZ = 220;
+const geoTanah = new THREE.PlaneGeometry(SAIZ, SAIZ, 120, 120).rotateX(-Math.PI / 2);
 {
   const pos = geoTanah.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setY(i, tinggiTanah(pos.getX(i), pos.getZ(i)));
@@ -398,11 +403,12 @@ let sasaran = null;
 let arahAvatar = Math.PI; // menghadap -z (ke arah stesen)
 let yaw = 0;              // kamera di belakang avatar
 let pitch = 0.38;
+let yawIso = Math.PI / 4;
 const penunjuk = { aktif: false, x: 0, y: 0, mula: 0, seret: false };
 const pemancar = new THREE.Raycaster();
 
 kanvas.addEventListener('pointerdown', (e) => {
-  Object.assign(penunjuk, { aktif: true, x: e.clientX, y: e.clientY, mula: performance.now(), seret: false });
+  Object.assign(penunjuk, { isoDx: 0, aktif: true, x: e.clientX, y: e.clientY, mula: performance.now(), seret: false });
   kanvas.setPointerCapture(e.pointerId);
 });
 kanvas.addEventListener('pointermove', (e) => {
@@ -410,8 +416,13 @@ kanvas.addEventListener('pointermove', (e) => {
   const dx = e.clientX - penunjuk.x; const dy = e.clientY - penunjuk.y;
   if (!penunjuk.seret && Math.hypot(dx, dy) > 8) penunjuk.seret = true;
   if (penunjuk.seret) {
-    yaw -= dx * 0.006;
-    pitch = Math.min(0.9, Math.max(0.12, pitch + dy * 0.003));
+    if (modIso) { // 2.5D: seret untuk pusing pandangan 90 darjah setiap kali
+      penunjuk.isoDx = (penunjuk.isoDx || 0) + dx;
+      if (Math.abs(penunjuk.isoDx) > 80) { yawIso += Math.sign(penunjuk.isoDx) * Math.PI / 2; penunjuk.isoDx = 0; }
+    } else {
+      yaw -= dx * 0.006;
+      pitch = Math.min(0.9, Math.max(0.12, pitch + dy * 0.003));
+    }
     penunjuk.x = e.clientX; penunjuk.y = e.clientY;
   }
 });
@@ -478,9 +489,13 @@ function saizSemula() {
   const w = window.innerWidth; const h = window.innerHeight;
   penyusun.setPixelRatio(Math.min(window.devicePixelRatio, kualitiTinggi ? 1.75 : 1));
   penyusun.setSize(w, h, false);
-  kamera.aspect = w / h;
-  kamera.fov = w < h ? 62 : 52;
-  kamera.updateProjectionMatrix();
+  kamera3d.aspect = w / h;
+  kamera3d.fov = w < h ? 62 : 52;
+  kamera3d.updateProjectionMatrix();
+  const a = w / h;
+  const tinggiIso = w < h ? ZUM_ISO : ZUM_ISO * 0.8;
+  Object.assign(kameraIso, { left: -tinggiIso * a, right: tinggiIso * a, top: tinggiIso, bottom: -tinggiIso });
+  kameraIso.updateProjectionMatrix();
 }
 window.addEventListener('resize', saizSemula);
 saizSemula();
@@ -529,6 +544,13 @@ function gelung() {
   lampu.intensity = 1 + Math.sin(t * 3) * 0.25;
   if (penanda.visible) penanda.scale.setScalar(1 + Math.sin(t * 6) * 0.12);
 
+  if (modIso) {
+    // Kamera 2.5D: ikut avatar dari atas serong, sudut tetap
+    sasaranKamera.set(avatar.position.x + Math.sin(yawIso) * 90, avatar.position.y + 95, avatar.position.z + Math.cos(yawIso) * 90);
+    kamera.position.lerp(sasaranKamera, Math.min(1, dt * 6));
+    lihat.copy(kamera.position).sub(sasaranKamera).add(avatar.position);
+    kamera.lookAt(lihat.x, lihat.y + 1, lihat.z);
+  } else {
   // Kamera orang ketiga
   const jarakKamera = 8.5;
   sasaranKamera.set(
@@ -540,6 +562,7 @@ function gelung() {
   kamera.position.lerp(sasaranKamera, Math.min(1, dt * 6));
   lihat.set(avatar.position.x - Math.sin(yaw) * 3, avatar.position.y + 1.6, avatar.position.z - Math.cos(yaw) * 3);
   kamera.lookAt(lihat);
+  }
 
   // Bayang mengikut avatar
   matahari.position.set(avatar.position.x + 25, avatar.position.y + 40, avatar.position.z + 15);
@@ -573,3 +596,21 @@ gelung();
 
 // Untuk ujian automatik sahaja
 window.__dunia = { avatar, STESEN, jalanKe: (x, z) => { sasaran = new THREE.Vector3(x, 0, z); } };
+
+// ---------- Tukar pandangan 3D / 2.5D ----------
+const butangPandangan = document.getElementById('pandangan');
+butangPandangan.addEventListener('click', () => {
+  modIso = !modIso;
+  kamera = modIso ? kameraIso : kamera3d;
+  awan.visible = !modIso; // awan menghalang pandangan dari atas
+  adegan.fog.near = modIso ? 130 : 35;
+  adegan.fog.far = modIso ? 220 : 110;
+  if (modIso) kameraIso.position.set(avatar.position.x + Math.sin(yawIso) * 90, avatar.position.y + 95, avatar.position.z + Math.cos(yawIso) * 90);
+  butangPandangan.textContent = `Pandangan: ${modIso ? '2.5D' : '3D'}`;
+  document.getElementById('petunjuk').textContent = modIso
+    ? 'Tekan tanah untuk berjalan · Seret ke tepi untuk pusing peta'
+    : 'Tekan tanah untuk berjalan · Seret untuk pusing kamera';
+  document.getElementById('petunjuk').style.opacity = '1';
+  setTimeout(() => { document.getElementById('petunjuk').style.opacity = '0'; }, 3500);
+});
+window.__dunia.tukarPandangan = () => butangPandangan.click();
