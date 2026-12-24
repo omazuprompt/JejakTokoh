@@ -102,24 +102,40 @@ const geoTanah = new THREE.PlaneGeometry(SAIZ, SAIZ, 120, 120).rotateX(-Math.PI 
   const pos = geoTanah.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setY(i, tinggiTanah(pos.getX(i), pos.getZ(i)));
 }
-const tanah = new THREE.Mesh(geoTanah.toNonIndexed(), new THREE.MeshLambertMaterial({ vertexColors: true }));
+// Tekstur rumput halus (dijana dengan kod): bintik kecil supaya tanah tidak nampak rata, tanpa petak segi tiga
+function teksturRumput() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) {
+    const v = 222 + Math.floor(rawak() * 33);
+    x.fillStyle = `rgb(${v},${v},${v})`;
+    x.fillRect(rawak() * 256, rawak() * 256, 1 + rawak() * 1.5, 1.5 + rawak() * 3);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(60, 60); t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+const tanah = new THREE.Mesh(geoTanah, new THREE.MeshLambertMaterial({ vertexColors: true, map: teksturRumput() }));
 {
+  // Permukaan licin: normal dikongsi antara bucu, warna berubah perlahan (bukan rawak setiap segi tiga)
   const g = tanah.geometry;
   g.computeVertexNormals();
   const pos = g.attributes.position;
   const warna = new Float32Array(pos.count * 3);
   const c = new THREE.Color();
-  const hijau = [new THREE.Color('#7DBE4B'), new THREE.Color('#8FCB55'), new THREE.Color('#6DAE43')];
-  for (let i = 0; i < pos.count; i += 3) {
-    // satu warna setiap segi tiga untuk rupa low-poly
-    const x = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3;
-    const y = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
-    const z = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
-    c.copy(hijau[Math.floor(rawak() * hijau.length)]);
-    if (y > 6) c.lerp(new THREE.Color('#8A9A7B'), Math.min(1, (y - 6) / 8));
-    if (y > 15) c.lerp(new THREE.Color('#F2F5F7'), Math.min(1, (y - 15) / 6));
-    if (jarakKeSampel(x, z, sampelSungai) < 3.2) c.set('#C8B98A'); // tebing pasir
-    for (let k = 0; k < 3; k++) warna.set([c.r, c.g, c.b], (i + k) * 3);
+  const hijauA = new THREE.Color('#79B84A'); const hijauB = new THREE.Color('#9CCB5A');
+  const batuan = new THREE.Color('#8E9C80'); const salji = new THREE.Color('#EEF2F4'); const pasir = new THREE.Color('#CDBE8F');
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i); const y = pos.getY(i); const z = pos.getZ(i);
+    const n = 0.5 + 0.5 * Math.sin(x * 0.045 + Math.cos(z * 0.05) * 1.7) * Math.cos(z * 0.038 - x * 0.02);
+    c.copy(hijauA).lerp(hijauB, n);
+    if (y > 6) c.lerp(batuan, Math.min(1, (y - 6) / 8));
+    if (y > 13) c.lerp(salji, Math.min(1, (y - 13) / 4));
+    const dS = jarakKeSampel(x, z, sampelSungai);
+    if (dS < 4.5) c.lerp(pasir, 1 - lancar(2.5, 4.5, dS));
+    warna.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(warna, 3));
 }
@@ -225,8 +241,8 @@ function letak(instans, i, x, y, z, s, putar = 0, sy = s) {
 
 // Pokok daun bulat
 const pokokBulat = taburan(110, 4);
-const batang = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.28, 1.6, 6), new THREE.MeshLambertMaterial({ color: '#7A5230' }), pokokBulat.length + 90);
-const daun = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.3, 0), new THREE.MeshLambertMaterial({ color: '#ffffff' }), pokokBulat.length * 2);
+const batang = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.28, 1.6, 10), new THREE.MeshLambertMaterial({ color: '#7A5230' }), pokokBulat.length + 90);
+const daun = new THREE.InstancedMesh(new THREE.SphereGeometry(1.3, 16, 12), new THREE.MeshLambertMaterial({ color: '#ffffff' }), pokokBulat.length * 2);
 const warnaDaun = ['#5FA83A', '#7DBB3F', '#A5C83A', '#4E9A3A'].map((w) => new THREE.Color(w));
 pokokBulat.forEach(([x, z], i) => {
   const s = 0.8 + rawak() * 0.7; const y = tinggiTanah(x, z);
@@ -238,7 +254,7 @@ pokokBulat.forEach(([x, z], i) => {
 });
 // Pokok pain
 const pokokPain = taburan(90, 5);
-const pain = new THREE.InstancedMesh(new THREE.ConeGeometry(1.1, 3.4, 7), new THREE.MeshLambertMaterial({ color: '#2F6B3F' }), pokokPain.length);
+const pain = new THREE.InstancedMesh(new THREE.ConeGeometry(1.1, 3.4, 18), new THREE.MeshLambertMaterial({ color: '#2F6B3F' }), pokokPain.length);
 pokokPain.forEach(([x, z], i) => {
   const s = 0.8 + rawak() * 0.8; const y = tinggiTanah(x, z);
   letak(batang, pokokBulat.length + i, x, y + 0.5 * s, z, s * 0.8);
@@ -250,7 +266,7 @@ daun.instanceColor.needsUpdate = true;
 
 // Batu
 const batu = taburan(45, 3);
-const mBatu = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.6, 0), new THREE.MeshLambertMaterial({ color: '#9CA3AF' }), batu.length);
+const mBatu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.6, 12, 8), new THREE.MeshLambertMaterial({ color: '#9CA3AF' }), batu.length);
 batu.forEach(([x, z], i) => letak(mBatu, i, x, tinggiTanah(x, z) + 0.2, z, 0.5 + rawak(), rawak() * 6, 0.4 + rawak() * 0.5));
 mBatu.castShadow = true; adegan.add(mBatu);
 
@@ -260,7 +276,7 @@ const mRumput = new THREE.InstancedMesh(new THREE.ConeGeometry(0.12, 0.55, 3), n
 rumput.forEach(([x, z], i) => letak(mRumput, i, x, tinggiTanah(x, z) + 0.25, z, 0.8 + rawak() * 0.8, rawak() * 6));
 adegan.add(mRumput);
 const bunga = taburan(500, 1.6);
-const mBunga = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.11, 0), new THREE.MeshLambertMaterial({ color: '#ffffff' }), bunga.length);
+const mBunga = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 6, 4), new THREE.MeshLambertMaterial({ color: '#ffffff' }), bunga.length);
 const warnaBunga = ['#F9A8D4', '#FFFFFF', '#FDE68A', '#C4B5FD'].map((w) => new THREE.Color(w));
 bunga.forEach(([x, z], i) => {
   letak(mBunga, i, x, tinggiTanah(x, z) + 0.2, z, 1);
@@ -269,7 +285,7 @@ bunga.forEach(([x, z], i) => {
 adegan.add(mBunga);
 
 // Gunung jauh dan awan
-const gunung = new THREE.InstancedMesh(new THREE.ConeGeometry(14, 30, 6), new THREE.MeshLambertMaterial({ color: '#9FB7C9' }), 16);
+const gunung = new THREE.InstancedMesh(new THREE.ConeGeometry(14, 30, 28), new THREE.MeshLambertMaterial({ color: '#9FB7C9' }), 16);
 for (let i = 0; i < 16; i++) {
   const sudut = (i / 16) * Math.PI * 2 + rawak() * 0.2; const r = 95 + rawak() * 20;
   letak(gunung, i, Math.cos(sudut) * r, 4, Math.sin(sudut) * r, 0.8 + rawak() * 0.9, rawak() * 6, 0.7 + rawak() * 0.8);
@@ -280,7 +296,7 @@ const bahanAwan = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#
 for (let k = 0; k < 9; k++) {
   const g = new THREE.Group();
   for (let j = 0; j < 4; j++) {
-    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2 + rawak() * 1.5, 1), bahanAwan);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(2 + rawak() * 1.5, 14, 10), bahanAwan);
     b.position.set(j * 2.2 - 3, rawak() * 0.8, rawak() * 1.5); g.add(b);
   }
   g.position.set((rawak() - 0.5) * 120, 22 + rawak() * 8, (rawak() - 0.5) * 120);
