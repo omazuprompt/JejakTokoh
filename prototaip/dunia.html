@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0F766E">
+  <title>Dunia Jejak (prototaip)</title>
+  <link rel="icon" href="../assets/icons/compass.svg" type="image/svg+xml">
+  <style>
+    :root { --teal: #0F766E; --emas: #B45309; --arang: #1F2937; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #BFE3F2; color: var(--arang); }
+    canvas#dunia { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
+    .hud { position: fixed; left: 0; right: 0; pointer-events: none; padding: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hud > * { pointer-events: auto; }
+    .atas { top: 0; }
+    .tajuk { background: rgba(255,255,255,.88); border-radius: 12px; padding: 8px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .tajuk small { display: block; font-weight: 400; font-size: 12px; color: #4B5563; }
+    .alat { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .kotak { background: rgba(255,255,255,.88); border-radius: 12px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: 13px; }
+    .jubah { display: flex; gap: 6px; align-items: center; }
+    .jubah button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; padding: 0; box-shadow: 0 0 0 1px #9CA3AF; }
+    .jubah button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--emas); }
+    button.biasa { min-height: 36px; border-radius: 10px; border: 2px solid var(--teal); background: #fff; color: var(--teal); font-weight: 600; font-size: 13px; padding: 4px 10px; cursor: pointer; }
+    .petunjuk { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(31,41,55,.78); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 14px; pointer-events: none; white-space: nowrap; transition: opacity .4s; }
+    .panel { position: fixed; left: 12px; right: 12px; bottom: 16px; max-width: 420px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.25); border-top: 6px solid var(--warna, var(--teal)); animation: naik .25s ease-out; }
+    .panel h2 { margin: 0 0 4px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .panel p { margin: 0 0 12px; color: #4B5563; font-size: 14px; }
+    .panel .ikon { width: 36px; height: 36px; flex-shrink: 0; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+    .panel a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 700; text-decoration: none; }
+    [hidden] { display: none !important; }
+    .ralat { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; background: #F7F5EF; }
+    @keyframes naik { from { transform: translateY(20px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="dunia" aria-label="Dunia Jejak: dunia 3D dengan pengembara dan stesen tokoh"></canvas>
+
+  <div class="hud atas">
+    <div class="tajuk">
+      <img src="../assets/icons/compass.svg" width="22" height="22" alt="">
+      <div>Dunia Jejak<small>Prototaip 3D, bukan versi akhir</small></div>
+    </div>
+    <div class="alat">
+      <div class="kotak jubah" role="group" aria-label="Warna jubah">
+        <span>Jubah</span>
+        <button type="button" data-warna="#1E3A5F" aria-label="Jubah biru malam" aria-pressed="true" style="background:#1E3A5F"></button>
+        <button type="button" data-warna="#0F5E57" aria-label="Jubah hijau teal" aria-pressed="false" style="background:#0F5E57"></button>
+        <button type="button" data-warna="#6B2D3C" aria-label="Jubah merah marun" aria-pressed="false" style="background:#6B2D3C"></button>
+        <button type="button" data-warna="#E7E0D0" aria-label="Jubah putih krim" aria-pressed="false" style="background:#E7E0D0"></button>
+      </div>
+      <div class="kotak"><span id="fps">-- FPS</span> · <button type="button" class="biasa" id="kualiti">Kualiti: Tinggi</button></div>
+    </div>
+  </div>
+
+  <div class="petunjuk" id="petunjuk">Tekan tanah untuk berjalan · Seret untuk pusing kamera</div>
+
+  <section class="panel" id="panel" hidden aria-live="polite">
+    <h2><span class="ikon" id="panel-ikon" role="img"></span><span id="panel-nama"></span></h2>
+    <p id="panel-ket"></p>
+    <a id="panel-pautan" href="#">Lihat Kad Tokoh</a>
+  </section>
+
+  <script type="module" src="dunia.js"></script>
+</body>
+</html>
