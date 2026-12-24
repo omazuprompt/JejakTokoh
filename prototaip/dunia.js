@@ -606,7 +606,7 @@ butangPandangan.addEventListener('click', () => {
   adegan.fog.near = modIso ? 130 : 35;
   adegan.fog.far = modIso ? 220 : 110;
   if (modIso) kameraIso.position.set(avatar.position.x + Math.sin(yawIso) * 90, avatar.position.y + 95, avatar.position.z + Math.cos(yawIso) * 90);
-  butangPandangan.textContent = `Pandangan: ${modIso ? '2.5D' : '3D'}`;
+  butangPandangan.textContent = modIso ? 'Tukar ke 3D' : 'Tukar ke 2.5D';
   document.getElementById('petunjuk').textContent = modIso
     ? 'Tekan tanah untuk berjalan · Seret ke tepi untuk pusing peta'
     : 'Tekan tanah untuk berjalan · Seret untuk pusing kamera';
