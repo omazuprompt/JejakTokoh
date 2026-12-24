@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-Pelajar log masuk, tukar kata laluan kali pertama, lihat misi harian di Laman Utama, kemudian belajar (Kad Tokoh), main mini-game atau Ulang Kaji Pintar, dan kumpul XP. Guru log masuk ke Dashboard, urus pelajar, lihat laporan, atau mulakan Mod Kumpulan untuk paparan projektor. Admin ada kuasa tambahan mengurus guru dan kelas.
+Pelajar log masuk, tukar kata laluan kali pertama, jawab Ujian Pra jika guru membukanya, kemudian ikut aliran **Teroka → Uji → Ulang**: teroka tokoh di Peta Jejak (Perjalanan Tokoh dan Rantaian Ilmu), uji diri dengan mini-game, dan ulang fakta lemah dengan Ulang Kaji Pintar sambil mengumpul XP. Guru log masuk ke Dashboard, urus pelajar, buka dan tutup Ujian Pra/Pasca, lihat laporan (fakta lemah, Peta Kekeliruan, perbandingan pra dan pasca), atau mulakan Mod Kumpulan untuk paparan projektor. Admin ada kuasa tambahan mengurus guru dan kelas.
 
 ## 2. Senarai Skrin
 
@@ -11,7 +11,7 @@ Pelajar log masuk, tukar kata laluan kali pertama, lihat misi harian di Laman Ut
 | S-01 | Log Masuk | semua | F-01 | Masuk dengan username dan kata laluan. Pautan ke notis privasi. | `profiles.username` (input sahaja) |
 | S-02 | Tukar Kata Laluan | semua | F-01 | Wajib tukar pada log masuk pertama. Boleh dibuka dari Profil. | `profiles.wajib_tukar_kata_laluan` |
 | S-03 | Notis Privasi | semua (tanpa log masuk) | F-13 | Terangkan data, tujuan, akses, simpanan, lokasi pelayan | teks statik |
-| S-04 | Laman Utama Pelajar | R-03 | F-08, F-09 | Misi harian, XP, level, streak, butang Main | `statistik_pelajar`, `kemajuan_fakta` (jumlah due) |
+| S-04 | Laman Utama Pelajar | R-03 | F-08, F-09, F-15 | Misi harian, XP, level, streak, butang Main. Jika ujian dibuka dan belum dijawab: kotak "Jawab Ujian Pra dahulu" | `statistik_pelajar`, `kemajuan_fakta` (jumlah due), RPC `status_ujian` |
 | S-05 | Kad Tokoh (senarai) | R-03, R-02 | F-03 | Senarai 7 kad, tapis T4 atau T5 | `tokoh.json` |
 | S-06 | Butiran Tokoh | R-03, R-02 | F-03 | Semua fakta tokoh mengikut kategori | `tokoh.json` |
 | S-07 | Pilih Permainan | R-03 | F-04, F-05, F-06, F-07, F-08 | Pilih skop (T4, T5, Semua) dan jenis game | `tokoh.json` |
@@ -20,12 +20,17 @@ Pelajar log masuk, tukar kata laluan kali pertama, lihat misi harian di Laman Ut
 | S-10 | Papan Markah Kelas | R-03, R-02 | F-11 | Ranking XP dalam kelas | RPC `papan_markah` (`nama_paparan`, `jumlah_xp`, `level`) |
 | S-11 | Profil & Lencana | R-03 | F-01, F-09, F-13 | Data sendiri, lencana, tukar kata laluan, log keluar | `profiles`, `statistik_pelajar`, `lencana_pelajar` |
 | S-12 | Dashboard Guru | R-02, R-01 | F-02, F-10, F-12 | Pintu masuk guru: Mod Kumpulan, Urus Pelajar, Laporan, Kad Tokoh | `kelas`, ringkasan `sesi_kumpulan` |
-| S-13 | Laporan Kelas | R-02, R-01 | F-12 | Jadual pelajar dan fakta paling lemah, eksport CSV | RPC `laporan_kelas`, `laporan_fakta_lemah` |
+| S-13 | Laporan Kelas | R-02, R-01 | F-12, F-14, F-15 | Tab: Pelajar, Fakta lemah, Kekeliruan (jadual dan matriks 7x7), Pra dan Pasca. Eksport CSV | RPC `laporan_kelas`, `laporan_fakta_lemah`, `laporan_kekeliruan`, `laporan_ujian` |
 | S-14 | Urus Pelajar | R-02, R-01 | F-02, F-13 | Import CSV, reset kata laluan, tanda kebenaran, padam akaun | `profiles`, `kelas`; Edge Function admin-* |
 | S-15 | Persediaan Kumpulan | R-02 | F-10 | Pilih skop, nama pasukan (2-6), pemasa, mula | `kelas` (pilihan) |
 | S-16 | Papan Pertandingan | R-02 | F-10 | Papan 5 kategori x 4 mata, soalan besar, skor pasukan | `tokoh.json` |
 | S-17 | Ringkasan Kumpulan | R-02 | F-10 | Pemenang dan skor akhir, simpan | RPC `simpan_sesi_kumpulan` (`sesi_kumpulan`) |
 | S-18 | Urus Guru & Kelas | R-01 | F-02 | Cipta guru dan kelas, tugaskan guru | `profiles`, `kelas` |
+| S-19 | Ujian Pra / Pasca | R-03 | F-15 | Jawab set soalan tetap satu demi satu, tanpa maklum balas betul atau salah. Selesai: skor sahaja | `data/ujian.json`; hantar melalui RPC `jawab_ujian` |
+| S-20 | Urus Ujian | R-02, R-01 | F-15 | Buka atau tutup Ujian Pra dan Pasca bagi setiap kelas, lihat bilangan pelajar yang sudah menjawab | `ujian_kelas`, `ujian_keputusan` (kiraan) |
+| S-21 | Peta Jejak | R-03 | F-16 | Laluan tokoh mengikut zaman, bintang kemajuan setiap tokoh, pintu ke Perjalanan, Kad Tokoh dan Rantaian Ilmu | `tokoh.json`, `teroka_kemajuan`, `kemajuan_fakta` |
+| S-22 | Perjalanan Tokoh | R-03 | F-16 | 5 peringkat: teka dahulu, kemudian fakta didedahkan | `tokoh.json`; RPC `simpan_teroka` |
+| S-23 | Rantaian Ilmu | R-03, R-02 | F-17 | Rajah guru dan murid tokoh T4. Pelajar membuka sambungan dengan menjawab soalan | `data/rantaian.json` |
 
 ## 3. Key User Journeys
 
@@ -45,6 +50,26 @@ Pelajar log masuk, tukar kata laluan kali pertama, lihat misi harian di Laman Ut
 1. S-04, tekan Kad Tokoh, S-05.
 2. Pilih tokoh, S-06. Lihat fakta mengikut kategori.
 3. Tekan "Uji tokoh ini", ke S-07 dengan skop tokoh itu (T4 atau T5).
+
+### Journey: Teroka tokoh baharu (R-03)
+1. S-04, tekan Teroka, S-21 Peta Jejak. Tokoh dipapar mengikut zaman dengan bintang kemajuan (0 hingga 3).
+2. Pilih tokoh, S-22 Perjalanan. Peringkat 1 (Biodata): soalan "teka dahulu" dengan pilihan jawapan. Selepas memilih, jawapan dan semua fakta Biodata didedahkan sebagai kad. Tiada XP dan tiada rekod betul atau salah (ini mod belajar).
+3. Ulang untuk peringkat 2 hingga 5 (Guru dan murid, Karya, Asas dan sumbangan, Keperibadian). Kemajuan disimpan selepas setiap peringkat. Pelajar boleh berhenti dan sambung kemudian.
+4. Selesai: bintang pertama tokoh itu menyala. Butang "Uji tokoh ini" ke S-07.
+5. Selepas sekurang-kurangnya dua tokoh T4 diteroka, S-21 memaparkan pintu ke S-23 Rantaian Ilmu. Pelajar menjawab "Siapakah guru Imam as-Syafie?" dan sambungan dalam rajah terbuka.
+
+### Journey: Ujian Pra dan Pasca (R-02, R-03)
+1. Guru, S-20, tekan Buka Ujian Pra untuk kelas. Pelajar dalam kelas dan di bawah pengawasan guru.
+2. Pelajar log masuk. S-04 memaparkan "Jawab Ujian Pra dahulu". Teroka dan Main disekat sehingga ujian dijawab.
+3. S-19: soalan satu demi satu (T4: 20, T5: 15), susunan pilihan dikocok, tiada maklum balas. Butang Hantar pada akhir. Server mengira markah. Pelajar nampak skor sahaja, tanpa jawapan betul.
+4. Guru tutup ujian di S-20. Selepas 4 hingga 6 minggu penggunaan, guru buka Ujian Pasca dan ulang langkah 2 dan 3.
+5. Guru, S-13 tab Pra dan Pasca: purata, perbezaan, peratus pelajar meningkat, dan % betul setiap soalan. Eksport CSV tanpa nama.
+
+### Journey: Lihat kekeliruan (R-02)
+1. S-13, tab Kekeliruan, pilih kelas.
+2. Matriks 7x7: baris tokoh betul, lajur tokoh yang dipilih. Sel lebih gelap bermaksud lebih kerap dikelirukan.
+3. Jadual 10 kekeliruan teratas, contoh: "Karya Imam Ahmad bin Hanbal dijawab Imam as-Syafie: 14 kali, 9 pelajar".
+4. Guru ajar semula pasangan itu (boleh guna Mod Kumpulan dengan skop berkaitan).
 
 ### Journey: Mod Kumpulan di kelas (R-02)
 1. Guru log masuk, S-12, tekan Mod Kumpulan, S-15.
@@ -78,6 +103,13 @@ flowchart TD
   S01 -->|guru/admin| S12[S-12 Dashboard Guru]
   S02 --> S04
   S01 -.-> S03[S-03 Notis Privasi]
+  S04 -->|ujian dibuka, belum jawab| S19[S-19 Ujian Pra/Pasca]
+  S19 --> S04
+  S04 --> S21[S-21 Peta Jejak]
+  S21 --> S22[S-22 Perjalanan Tokoh]
+  S22 --> S07
+  S21 --> S23[S-23 Rantaian Ilmu]
+  S21 --> S05
   S04 -->|kebenaran belum ada| BLOK[Mesej: jumpa guru]
   S04 --> S05[S-05 Kad Tokoh]
   S05 --> S06[S-06 Butiran Tokoh]
@@ -97,6 +129,7 @@ flowchart TD
   S12 --> S13[S-13 Laporan Kelas]
   S12 --> S14[S-14 Urus Pelajar]
   S12 --> S18[S-18 Urus Guru & Kelas]
+  S12 --> S20[S-20 Urus Ujian]
   S12 --> S05
 ```
 
@@ -104,8 +137,8 @@ flowchart TD
 
 | Role | Menu |
 |------|------|
-| R-03 Pelajar | Utama (S-04), Kad Tokoh (S-05), Main (S-07), Papan Markah (S-10), Profil (S-11) |
-| R-02 Guru | Dashboard (S-12), Mod Kumpulan (S-15), Laporan (S-13), Urus Pelajar (S-14), Kad Tokoh (S-05), Papan Markah (S-10) |
+| R-03 Pelajar | Utama (S-04), Teroka (S-21, termasuk Kad Tokoh dan Rantaian Ilmu), Main (S-07), Papan Markah (S-10), Profil (S-11) |
+| R-02 Guru | Dashboard (S-12), Mod Kumpulan (S-15), Laporan (S-13), Urus Pelajar (S-14), Urus Ujian (S-20), Kad Tokoh (S-05), Rantaian Ilmu (S-23), Papan Markah (S-10) |
 | R-01 Admin | Semua menu Guru, ditambah Urus Guru & Kelas (S-18) |
 
 Pelajar yang cuba membuka skrin guru melalui URL dihalakan ke S-04, dan server juga menolak data (rujuk BSD seksyen 4).
@@ -136,6 +169,25 @@ Mini-game:
 - F-07 Benar atau Salah: 20 kenyataan, 15 saat setiap satu. Kenyataan palsu diubah dengan nilai tokoh lain.
 - F-08 Ulang Kaji: 10 soalan campuran jenis A dan B daripada fakta yang due (jadual Leitner, BSD seksyen 7). Jika tidak cukup due, ditambah fakta baharu.
 - F-10 Papan Pertandingan: 5 kategori (Biodata; Guru & Murid; Karya; Mazhab & Sumbangan; Peribadi & Akhlak) x mata 100, 200, 300, 400. Pemetaan kategori fakta ke kategori papan dalam BSD Lampiran A. Jika kategori papan tidak cukup soalan untuk skop dipilih, ganti dengan soalan kategori paling hampir.
+
+Mod Teroka (F-16):
+- 5 peringkat mengikut kumpulan BSD A.1. Peringkat yang tiada fakta bagi tokoh itu dilangkau.
+- Soalan "teka dahulu" dijana dengan penjana jenis A (BSD A.2) untuk satu kategori dalam peringkat itu. Ayat penghubung pendek dibenarkan, tetapi tiada fakta baharu di luar `tokoh.json`.
+- Tekaan dalam Mod Teroka tidak direkod dalam `kemajuan_fakta`, `kekeliruan` atau XP, kerana pelajar memang belum belajar.
+- Bintang Peta Jejak: 1 = Perjalanan selesai; 2 = sekurang-kurangnya separuh fakta tokoh di kotak Leitner 2 ke atas; 3 = sekurang-kurangnya 80% fakta tokoh di kotak 4 ke atas.
+
+Rantaian Ilmu (F-17):
+- Nod ialah tokoh dan nama guru atau murid dalam `tokoh.json`. Sambungan disenaraikan dalam `data/rantaian.json`, setiap satu merujuk `fakta_id` sumbernya.
+- Sambungan dengan `disahkan: false` tidak dipaparkan kepada pelajar.
+
+Peta Kekeliruan (F-14):
+- Jenis B, Siapa Aku? dan Padan Fakta: tokoh yang dipilih direkod.
+- Jenis A: tokoh pemilik pengganggu yang dipilih direkod.
+- Mod Kumpulan, Garis Masa, Mod Teroka dan Ujian Pra/Pasca tidak merekod kekeliruan.
+
+Ujian Pra/Pasca (F-15):
+- Set soalan tetap dalam `data/ujian.json`, dijana sekali dengan penjana soalan dan disemak guru, kemudian dibekukan. Soalan sama untuk pra dan pasca.
+- Satu percubaan sahaja bagi setiap jenis. Tiada maklum balas jawapan. Had masa disyorkan 20 minit (paparan sahaja).
 
 ## 8. Notifikasi & Automasi
 

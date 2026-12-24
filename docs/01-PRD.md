@@ -1,10 +1,12 @@
 # PRD: Jejak Tokoh (nama kerja, boleh tukar)
 
-Tarikh: 21/12/2026 | Versi: 1.0 | Pemilik: Guru Pendidikan Islam, MRSM Terendak
+Tarikh: 21/12/2026 (dikemas kini 24/12/2026) | Versi: 1.1 | Pemilik: Guru Pendidikan Islam, MRSM Terendak
 
 ## 1. Overview
 
 Jejak Tokoh ialah web game Bahan Bantu Mengajar (BBM) untuk menghafal tokoh sirah dalam Pendidikan Islam SPM: Tingkatan 4 Pelajaran 21 (Keunggulan Tokoh Empat Mazhab) dan Tingkatan 5 Pelajaran 17 (Keunggulan Tokoh Islam). Ada dua cara main. Mod individu: pelajar log masuk, main mini-game pendek di telefon atau komputer, kumpul XP dan lencana. Mod kumpulan: guru paparkan papan pertandingan di projektor dan pelajar bertanding dalam pasukan. Semua tokoh diwakili ikon simbol sahaja, tiada lukisan atau potret tokoh.
+
+Versi 1.1 menjadikan aplikasi ini alat pengajaran, bukan sekadar kuiz ulang kaji. Aliran pembelajaran pelajar ialah **Teroka → Uji → Ulang**: pelajar meneroka perjalanan setiap tokoh dengan meneka dahulu sebelum fakta didedahkan (Mod Teroka), menemui hubungan guru dan murid antara empat imam (Rantaian Ilmu), kemudian menguji diri melalui mini-game dan Ulang Kaji Pintar. Bagi guru, sistem merekod **tokoh mana yang dikelirukan** oleh pelajar (Peta Kekeliruan) dan menjalankan **Ujian Pra dan Pasca** terbina dalam sistem untuk mengukur keberkesanan. Data ini digunakan untuk mengajar semula dan sebagai bukti impak dalam pertandingan inovasi pendidikan 2027.
 
 Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRSM Terendak. Sistem ini berdiri sendiri, bukan modul kepada sistem lain.
 
@@ -14,6 +16,9 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 - Terdapat 7 tokoh (4 imam mazhab, Solehuddin al-Ayubi, Hassan al-Banna, Ahmad Ibrahim) dengan kira-kira 70 kategori fakta: nama penuh, tarikh lahir dan wafat, guru, murid, karya, asas mazhab, keperibadian dan lain-lain.
 - Pelajar malas menghafal kerana nota membosankan, dan akibatnya mereka keliru antara tokoh (contoh: karya atau guru tertukar).
 - Guru tiada cara mudah untuk tahu tokoh atau kategori mana yang paling lemah dalam satu kelas.
+- Guru tahu pelajar salah, tetapi tidak tahu **apa yang mereka keliru** (contoh: karya Imam as-Syafie tertukar dengan karya Imam Ahmad). Alat kuiz biasa hanya merekod betul atau salah.
+- Nota membentangkan setiap tokoh secara berasingan. Hubungan antara tokoh (contoh rantaian guru dan murid empat imam mazhab) tidak kelihatan.
+- Tiada bukti terukur sama ada sesuatu BBM benar-benar meningkatkan penguasaan pelajar.
 
 ## 3. Product Goal
 
@@ -22,6 +27,8 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 3. 40 pelajar satu kelas boleh log masuk dan main serentak tanpa ralat.
 4. Guru boleh lihat fakta yang paling lemah bagi sesuatu kelas, kemudian ajar semula bahagian itu.
 5. Sasaran penggunaan (perlu disahkan guru): sekurang-kurangnya 80% pelajar log masuk sekali dalam 2 minggu pertama.
+6. Guru boleh menunjukkan perbezaan skor Ujian Pra dan Ujian Pasca bagi setiap kelas, daripada data sistem sendiri.
+7. Guru boleh melihat pasangan tokoh yang paling kerap dikelirukan oleh kelas dan mengajar semula bahagian itu.
 
 ## 4. Pengguna & Role
 
@@ -47,6 +54,10 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 | F-10 | Mod Kumpulan (papan pertandingan) | Guru pilih skop, namakan 2 hingga 6 pasukan, papan kategori dan mata (100 hingga 400) dipaparkan di projektor. Guru tekan Betul atau Salah. Ringkasan disimpan. | R-02 | Wajib | Satu kelas bertanding dengan satu peranti sahaja |
 | F-11 | Papan markah kelas | Kedudukan XP dalam kelas. Hanya nama paparan (nama pendek) ditunjukkan. | R-03, R-02 | Penting | Pelajar nampak ranking kelas sendiri sahaja |
 | F-12 | Laporan guru & eksport CSV | Aktiviti, XP dan purata markah setiap pelajar, serta senarai fakta paling lemah mengikut kelas. | R-02, R-01 | Penting | Guru tahu apa perlu diajar semula |
+| F-14 | Peta Kekeliruan | Setiap jawapan salah merekod tokoh yang dipilih pelajar. Guru melihat pasangan tokoh dan fakta yang paling kerap dikelirukan (jadual dan matriks 7x7), serta eksport CSV. | R-02, R-01 | Wajib | Guru tahu apa yang dikelirukan, bukan sekadar apa yang salah |
+| F-15 | Ujian Pra dan Pasca | Set soalan tetap (T4: 20 soalan, T5: 15 soalan) yang sama untuk semua pelajar. Guru buka dan tutup ujian bagi kelas. Markah dikira di server. Laporan perbandingan pra dan pasca, eksport CSV tanpa nama. | R-03, R-02, R-01 | Wajib | Bukti impak yang terukur untuk laporan dan pertandingan |
+| F-16 | Mod Teroka dan Peta Jejak | Peta Jejak memaparkan tokoh di sepanjang laluan zaman. Setiap tokoh ada Perjalanan 5 peringkat (Biodata, Guru dan murid, Karya, Asas dan sumbangan, Keperibadian). Setiap peringkat bermula dengan soalan "teka dahulu", kemudian fakta didedahkan. Bintang kemajuan setiap tokoh. | R-03 | Penting | Pelajar boleh belajar tokoh baharu tanpa nota, sebelum diuji |
+| F-17 | Rantaian Ilmu | Rajah interaktif hubungan guru dan murid antara tokoh T4, diambil daripada fakta dalam modul. Pelajar menemui sambungan dengan menjawab soalan. Hanya sambungan yang disahkan guru dipaparkan. | R-03, R-02 | Penting | Pelajar faham empat imam mazhab saling berkait |
 | F-13 | Notis privasi, kebenaran penjaga, retention & padam data | Notis privasi ringkas. Guru tandakan kebenaran penjaga sudah diterima. Pelajar tanpa kebenaran tidak boleh main. Padam akaun dan data mengikut tempoh retention. | R-01, R-02, R-03 | Wajib | Pematuhan asas PDPA untuk data pelajar bawah umur |
 
 "Tambahan" (F-07) ialah add-on. "Wajib" dan "Penting" masuk delivery asal.
@@ -59,6 +70,9 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 - Soalan KBAT dan iktibar daripada nota (versi 1 fokus ingatan fakta tokoh).
 - UI untuk guru mengedit soalan atau fakta. Kandungan diubah melalui fail `tokoh.json` oleh pembangun.
 - Tokoh atau pelajaran lain selain dua pelajaran di atas.
+- Peta geografi tepat. Peta Jejak ialah laluan bergambar mengikut zaman, dan hanya memaparkan nama tempat yang ada dalam modul.
+- Analisis statistik lanjutan (contoh ujian-t) dalam sistem. Sistem mengeluarkan CSV untuk dianalisis dalam Excel atau SPSS.
+- Fakta baharu daripada sumber lain dalam Mod Teroka atau Rantaian Ilmu. Ayat penghubung dibenarkan, fakta baharu tidak.
 - Fungsi naik kelas automatik (T4 ke T5). Admin ubah kelas pelajar secara manual.
 - Notifikasi email atau WhatsApp.
 - Bunyi dan muzik (boleh jadi add-on kemudian).
@@ -70,8 +84,12 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 - F-03 siap bila ketujuh-tujuh tokoh boleh dibuka dan semua fakta sepadan dengan Lampiran A BSD.
 - F-04 dan F-05 siap bila satu sesi penuh boleh dimainkan di telefon dan keputusan (betul, XP) tersimpan.
 - F-10 siap bila guru boleh mulakan papan dengan 4 pasukan dan skor dipapar besar di projektor, dan ringkasan tersimpan.
+- F-14 siap bila jawapan salah dalam Siapa Aku?, Padan Fakta dan Ulang Kaji merekod tokoh yang dipilih, dan guru melihat jadual pasangan tokoh yang dikelirukan bagi kelas sendiri sahaja.
+- F-15 siap bila guru membuka Ujian Pra, pelajar menjawab sekali sahaja tanpa melihat jawapan betul, markah dikira di server, dan laporan menunjukkan purata pra, purata pasca dan perbezaan bagi pelajar yang menjawab kedua-duanya.
+- F-16 siap bila pelajar boleh melengkapkan Perjalanan satu tokoh di telefon, kemajuan tersimpan, dan bintang di Peta Jejak dikemas kini.
+- F-17 siap bila rajah memaparkan semua sambungan yang disahkan dan setiap sambungan merujuk fakta dalam `tokoh.json`.
 - F-13 siap bila pelajar tanpa kebenaran penjaga ditolak oleh server (bukan sekadar disorok di skrin), notis privasi boleh dibuka daripada skrin log masuk, dan guru boleh memadam akaun.
-- Penting: F-06, F-08, F-09, F-11, F-12 siap bila setiap satu berfungsi mengikut AFD dan ujian dalam IPD lulus.
+- Penting: F-06, F-08, F-09, F-11, F-12, F-16, F-17 siap bila setiap satu berfungsi mengikut AFD dan ujian dalam IPD lulus.
 
 ## 8. Andaian
 
@@ -81,7 +99,9 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 4. Kebenaran penjaga dikutip secara luar sistem (borang sekolah). Guru hanya menanda status dalam sistem.
 5. Kandungan fakta diambil terus daripada Modul Al-Falah A+ yang diberi. Ejaan dan fakta yang meragukan ditanda dalam Lampiran A BSD untuk disahkan dengan buku teks.
 6. Semua pelajar ada akses telefon atau komputer dengan internet semasa menggunakan mod individu. Kelas guna projektor untuk Mod Kumpulan.
-7. Sasaran siap 31/12/2026 untuk versi asas. Penerangan realistik ada dalam IPD.
+7. Sasaran asal siap 31/12/2026 untuk versi asas. Pada 24/12/2026 pemilik menambah F-14 hingga F-17 untuk pertandingan inovasi 2027. Sasaran baharu: sistem lengkap sebelum pelajar mula menggunakannya pada awal sesi persekolahan 2027. Penerangan dalam IPD.
+8. Ujian Pra dijalankan sebelum pelajar mula menggunakan Mod Teroka dan mini-game. Ujian dijalankan dalam kelas di bawah pengawasan guru.
+9. Data untuk pertandingan dilaporkan secara agregat atau tanpa nama sahaja.
 
 ## 9. Soalan Terbuka
 
@@ -91,9 +111,13 @@ Sasaran pengguna kira-kira 300 pelajar T4 dan T5 serta guru Pendidikan Islam MRS
 4. Tempoh simpanan data dan borang kebenaran penjaga rasmi yang sekolah guna.
 5. Adakah rangkaian sekolah menghadkan akses ke domain tertentu (github.io, supabase.co)?
 6. Nama permainan muktamad.
+7. Adakah sekolah memerlukan kebenaran tambahan (selain borang penjaga sedia ada) untuk menggunakan data agregat tanpa nama dalam laporan pertandingan? Perlu disahkan dengan pengetua.
+8. Adakah "Abu Yusuf" (murid Imam Abu Hanifah) dan "Abu Yusuf al-Qadhi" (guru Imam Ahmad) dalam modul orang yang sama? Sambungan ini dalam Rantaian Ilmu menunggu pengesahan.
+9. Tarikh mula sesi persekolahan 2027 dan tempoh penggunaan sebelum Ujian Pasca (cadangan 4 hingga 6 minggu).
 
 ## 10. Changelog
 
 | Tarikh | Perubahan |
 |--------|-----------|
 | 21/12/2026 | Versi 1.0 dicipta daripada jawapan pemilik dan nota Modul Al-Falah A+ |
+| 24/12/2026 | Versi 1.1: tambah F-14 Peta Kekeliruan, F-15 Ujian Pra dan Pasca, F-16 Mod Teroka dan Peta Jejak, F-17 Rantaian Ilmu. Aliran Teroka, Uji, Ulang. Sasaran pertandingan inovasi 2027 |

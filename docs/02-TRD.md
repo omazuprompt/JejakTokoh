@@ -78,11 +78,11 @@ Kejujuran tentang integriti markah: permainan berjalan di browser, jadi pelajar 
 
 ### PDPA (data pelajar bawah umur)
 
-- Data dikumpul (minimum): username (ID pelajar), nama penuh (untuk guru kenal pasti pelajar), nama paparan (untuk papan markah), kelas, status kebenaran penjaga, keputusan sesi dan kemajuan. Tiada IC, tiada nombor telefon, tiada alamat, tiada gambar.
-- Tujuan: ulang kaji dan pemantauan prestasi pelajaran Pendidikan Islam. Tidak digunakan untuk tujuan lain.
+- Data dikumpul (minimum): username (ID pelajar), nama penuh (untuk guru kenal pasti pelajar), nama paparan (untuk papan markah), kelas, status kebenaran penjaga, keputusan sesi dan kemajuan, tokoh yang dikelirukan semasa menjawab (F-14), jawapan dan skor Ujian Pra/Pasca (F-15), dan kemajuan Mod Teroka (F-16). Tiada IC, tiada nombor telefon, tiada alamat, tiada gambar.
+- Tujuan: pembelajaran, ulang kaji dan pemantauan prestasi pelajaran Pendidikan Islam, serta menilai keberkesanan BBM ini. Hasil penilaian boleh dikongsi (contoh dalam pertandingan inovasi atau laporan sekolah) dalam bentuk agregat atau tanpa nama sahaja. Tidak digunakan untuk tujuan lain. Keperluan kebenaran tambahan untuk perkongsian ini perlu disahkan dengan pengetua (PRD soalan terbuka 7).
 - Akses: pelajar nampak data sendiri. Guru nampak pelajar kelas sendiri. Admin nampak semua. Papan markah hanya memaparkan nama paparan dan XP dalam kelas sendiri.
 - Kebenaran: bagi pelajar bawah 18 tahun, kebenaran daripada ibu bapa atau penjaga dikutip oleh sekolah (borang). Guru menanda `kebenaran_penjaga` dalam sistem. Tanpa tanda ini pelajar tidak boleh main.
-- Notis privasi (skrin S-03): data apa, tujuan, siapa boleh akses, tempoh simpan, dan data disimpan di pelayan Supabase di luar Malaysia (Singapura, perlu disahkan semasa setup).
+- Notis privasi (skrin S-03), dikemas kini untuk F-14 hingga F-16 sebelum pelajar sebenar menggunakan sistem: data apa, tujuan, siapa boleh akses, tempoh simpan, dan data disimpan di pelayan Supabase di luar Malaysia (Singapura, perlu disahkan semasa setup).
 - Retention: akaun dan data pelajar dipadam dalam tempoh yang ditetapkan (cadangan: 3 bulan selepas peperiksaan SPM bagi pelajar T5, dan semasa pelajar keluar sekolah). Tempoh muktamad perlu disahkan sekolah. Medan `tarikh_tamat_retensi` dan fungsi padam disediakan.
 - Hak akses dan pembetulan: pelajar boleh lihat profil sendiri (S-11). Pembetulan dan pemadaman melalui guru atau admin.
 - Breach: jika disyaki berlaku kebocoran, admin menukar semua kata laluan, maklumkan pengetua dan pihak MARA yang berkenaan secepat mungkin, dan rekod kejadian. Tanggungjawab statutori PDPA (termasuk samada ia terpakai kepada MRSM sebagai agensi MARA) perlu disahkan dengan pihak berkaitan.

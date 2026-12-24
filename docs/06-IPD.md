@@ -2,7 +2,12 @@
 
 ## 1. Overview
 
-Build dalam 7 fasa pendek, setiap fasa menghasilkan sesuatu yang boleh dibuka dan diuji sebelum fasa seterusnya. Urutan: setup backend dan keselamatan dahulu (Fasa 0 dan 1), kemudian kandungan dan game individu (Fasa 2), Mod Kumpulan (Fasa 3), kemudian fungsi "Penting" (Fasa 4 dan 5), akhir sekali ujian dan deploy (Fasa 6). Fasa dengan fungsi Wajib diutamakan kerana tarikh sasaran ketat.
+Build dalam 7 fasa pendek (ditambah Fasa 2B dan 4B pada 24/12/2026), setiap fasa menghasilkan sesuatu yang boleh dibuka dan diuji sebelum fasa seterusnya. Urutan: setup backend dan keselamatan dahulu (Fasa 0 dan 1), kemudian kandungan dan game individu (Fasa 2), Mod Kumpulan (Fasa 3), kemudian fungsi "Penting" (Fasa 4 dan 5), akhir sekali ujian dan deploy (Fasa 6). Fasa dengan fungsi Wajib diutamakan kerana tarikh sasaran ketat.
+
+Kemas kini 24/12/2026: pemilik menambah F-14 hingga F-17 untuk pertandingan inovasi pendidikan 2027. Dua fasa disisipkan tanpa menukar nombor fasa lain:
+- **Fasa 2B (asas data inovasi)** dibina SEBELUM Fasa 3, kerana rekod kekeliruan dan Ujian Pra mesti wujud sebelum pelajar sebenar mula bermain. Data yang tidak direkod dari awal tidak boleh diperoleh semula, dan Ujian Pra yang dijalankan selepas pelajar bermain tidak sah sebagai garis dasar.
+- **Fasa 4B (Mod Teroka, Peta Jejak, Rantaian Ilmu)** selepas Fasa 4, kerana bintang Peta Jejak bergantung kepada Ulang Kaji Pintar (Leitner).
+- Fasa 7 (bukan coding): tempoh penggunaan, Ujian Pasca, laporan untuk pertandingan.
 
 ## 2. Goals
 
@@ -13,6 +18,8 @@ Penting: tarikh sasaran ialah 31/12/2026, iaitu 10 hari daripada hari ini (21/12
 - Penting (F-06, F-08, F-09, F-11, F-12) disasarkan sebelum 31/12/2026. Jika ada yang tidak sempat, ia ditolak ke minggu pertama Januari 2027 tanpa menjejaskan Wajib.
 - Tambahan (F-07) hanya jika masa ada.
 Setiap fasa bergantung kepada masa semakan dan ujian oleh pemilik, bukan masa coding sahaja.
+
+Sasaran disemak semula 24/12/2026: tarikh 31/12/2026 tidak lagi mengikat. Sasaran baharu ialah sistem lengkap (termasuk F-14 hingga F-17) dan diuji sebelum Ujian Pra pada awal sesi persekolahan 2027. Fungsi lama yang tiada kaitan dengan data kajian (contoh F-07) boleh ditangguh.
 
 ## 3. Prasyarat
 
@@ -25,6 +32,9 @@ Setiap fasa bergantung kepada masa semakan dan ujian oleh pemilik, bukan masa co
 | Borang kebenaran penjaga yang digunakan sekolah, dan pengesahan polisi data/PDPA daripada pengetua atau pihak MARA | Pemilik |
 | Projektor dan komputer di kelas untuk ujian Mod Kumpulan | Pemilik |
 | Akses ujian rangkaian sekolah (Fasa 6) | Pemilik |
+| Semakan dan kelulusan set soalan Ujian Pra/Pasca (`data/ujian.json`) sebelum dibekukan | Pemilik |
+| Pengesahan sambungan Rantaian Ilmu (BSD A.4, Abu Yusuf) | Pemilik |
+| Kebenaran pengetua untuk guna data agregat dalam pertandingan, dan tarikh mula sesi persekolahan 2027 | Pemilik |
 
 ## 4. Fasa Pelaksanaan
 
@@ -33,10 +43,13 @@ Setiap fasa bergantung kepada masa semakan dan ujian oleh pemilik, bukan masa co
 | 0 | Setup projek: repo, Supabase, `schema.sql`, RLS, akaun admin, `tokoh.json`, ikon SVG | semua (asas) | Admin boleh log masuk melalui kod ujian. Dua akaun ujian tidak nampak data satu sama lain. | 4 hingga 6 jam | 21 hingga 22/12 |
 | 1 | Auth, role, tukar kata laluan, notis privasi, Edge Function import pengguna, Urus Pelajar | F-01, F-02, F-13 | Admin cipta kelas dan guru, guru import 10 pelajar ujian, pelajar log masuk dan tukar kata laluan, pelajar tanpa kebenaran ditolak | 8 hingga 10 jam | 22 hingga 24/12 |
 | 2 | Kad Tokoh, enjin soalan, Siapa Aku?, Padan Fakta, `simpan_sesi`, XP asas, Laman Utama, Keputusan | F-03, F-04, F-05, F-09 (asas) | Pelajar main satu sesi penuh di telefon dan XP tersimpan | 10 hingga 14 jam | 24 hingga 26/12 |
-| 3 | Mod Kumpulan: persediaan, papan pertandingan projektor, ringkasan, simpan | F-10 | Guru jalankan papan dengan 4 pasukan di projektor sebenar | 8 hingga 10 jam | 26 hingga 27/12 |
-| 4 | Garis Masa, Ulang Kaji Pintar, streak, level, lencana penuh, papan markah kelas | F-06, F-08, F-09, F-11 | Misi harian muncul, fakta salah muncul semula pada hari berikutnya (diuji dengan ubah `due_date`), papan markah kelas betul | 10 hingga 12 jam | 27 hingga 29/12 |
-| 5 | Laporan guru dan eksport CSV; Benar atau Salah jika ada masa | F-12, F-07 (jika sempat) | Guru nampak fakta lemah kelas dan eksport CSV selamat | 5 hingga 7 jam | 29 hingga 30/12 |
-| 6 | Ujian penuh, perbaiki bug, ujian beban 40 pelajar, deploy produksi, import 300 pelajar, latihan guru | semua | Sistem live, 300 akaun, nota serahan | 6 hingga 10 jam | 30 hingga 31/12 |
+| 2B | Rekod kekeliruan dalam `simpan_sesi`, Ujian Pra/Pasca (set soalan, kunci, RPC, S-19, S-20, sekatan di S-04), kemas kini notis privasi | F-14 (rekod), F-15 | Pilihan salah direkod; guru buka Ujian Pra, pelajar jawab sekali, markah di server | 10 hingga 12 jam | 26 hingga 29/12/2026 |
+| 3 | Mod Kumpulan: persediaan, papan pertandingan projektor, ringkasan, simpan | F-10 | Guru jalankan papan dengan 4 pasukan di projektor sebenar | 8 hingga 10 jam | 29 hingga 31/12/2026 |
+| 4 | Garis Masa, Ulang Kaji Pintar, streak, level, lencana penuh, papan markah kelas | F-06, F-08, F-09, F-11 | Misi harian muncul, fakta salah muncul semula pada hari berikutnya (diuji dengan ubah `due_date`), papan markah kelas betul | 10 hingga 12 jam | Januari 2027 (minggu 1) |
+| 4B | Peta Jejak, Perjalanan Tokoh (teka dahulu), Rantaian Ilmu, menu Teroka | F-16, F-17 | Pelajar lengkapkan Perjalanan satu tokoh di telefon; bintang dikemas kini; rajah memaparkan sambungan disahkan | 12 hingga 16 jam | Januari 2027 (minggu 2) |
+| 5 | Laporan guru dan eksport CSV, termasuk tab Kekeliruan (matriks 7x7) dan Pra dan Pasca; Benar atau Salah jika ada masa | F-12, F-14 (laporan), F-15 (laporan), F-07 (jika sempat) | Guru nampak fakta lemah, pasangan tokoh dikelirukan, perbandingan pra dan pasca, eksport CSV selamat dan tanpa nama | 8 hingga 10 jam | Januari 2027 (minggu 3) |
+| 6 | Ujian penuh, perbaiki bug, ujian beban 40 pelajar, buang data ujian, deploy produksi, import 300 pelajar, latihan guru | semua | Sistem live, 300 akaun, nota serahan | 6 hingga 10 jam | Sebelum Ujian Pra (awal sesi 2027) |
+| 7 | Kajian (bukan coding): Ujian Pra, tempoh penggunaan 4 hingga 6 minggu, Ujian Pasca, eksport data, bantuan menulis laporan pertandingan | F-14, F-15 | Laporan impak dengan data sebenar | ikut kalendar sekolah | Sesi 2027 |
 
 Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik untuk semakan dan ujian bagi setiap fasa ialah sebahagian besar daripada masa tersebut.
 
@@ -70,6 +83,14 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 - [ ] 2.6 Bina S-04 Laman Utama dan S-09 Keputusan Sesi dengan XP, level dan streak asas.
 - [ ] 2.7 Ujian di telefon sebenar: satu sesi penuh setiap game, pastikan tiada skrol mendatar.
 
+### Fasa 2B: Asas data inovasi (F-14 rekod, F-15)
+- [ ] 2B.1 Tambah `pilihan` (tokoh yang dipilih) dalam keputusan setiap jawapan salah di Siapa Aku?, Padan Fakta dan penjana jenis A (pemilik pengganggu). Kemas kini ujian unit.
+- [ ] 2B.2 `supabase/fasa2b.sql`: table `kekeliruan`, `ujian_kelas`, `ujian_kunci`, `ujian_keputusan`, `teroka_kemajuan` (BSD seksyen 3) dengan RLS, grant `authenticated` dan `service_role` secara jelas. Kemas kini `simpan_sesi` (upsert `kekeliruan`). RPC `status_ujian`, `jawab_ujian`, `buka_ujian`, `simpan_teroka`.
+- [ ] 2B.3 Skrip jana `data/ujian.json` dan `supabase/ujian-kunci.sql` daripada penjana soalan. Pemilik menyemak dan meluluskan set soalan, kemudian dibekukan.
+- [ ] 2B.4 Bina S-20 Urus Ujian (guru) dan S-19 Ujian (pelajar), serta kotak "Jawab Ujian Pra dahulu" dan sekatan Main di S-04.
+- [ ] 2B.5 Kemas kini S-03 Notis Privasi (TRD seksyen 6).
+- [ ] 2B.6 Ujian: pilihan salah direkod dalam `kekeliruan`; pelajar tidak boleh jawab ujian dua kali, ujian tertutup, atau set tingkatan lain; pelajar tidak boleh baca `ujian_kunci`; markah dikira server walaupun client menghantar `betul: true`; guru tidak boleh buka ujian kelas lain.
+
 ### Fasa 3: Mod Kumpulan (F-10)
 - [ ] 3.1 Bina S-15 Persediaan Kumpulan: skop, 2 hingga 6 nama pasukan (amaran guna nama pasukan), pemasa.
 - [ ] 3.2 Bina penjana papan: 5 kategori x 4 tahap mata, pemetaan kategori mengikut BSD A.1, penggantian kategori jika soalan tidak cukup.
@@ -83,8 +104,15 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 - [ ] 4.3 Lengkapkan streak, level dan lencana dalam `simpan_sesi` (BSD 7.3 dan 7.4) dan S-11 Profil & Lencana.
 - [ ] 4.4 Bina RPC `papan_markah` dan S-10 Papan Markah Kelas (F-11).
 
-### Fasa 5: Laporan guru (F-12) dan tambahan (F-07)
+### Fasa 4B: Mod Teroka dan Rantaian Ilmu (F-16, F-17)
+- [ ] 4B.1 Bina S-21 Peta Jejak: laluan tokoh mengikut `wafat_urutan_masihi`, bintang 0 hingga 3 (AFD 7), menu bawah pelajar "Teroka" menggantikan "Kad Tokoh" (Kad Tokoh dibuka dari S-21).
+- [ ] 4B.2 Bina S-22 Perjalanan Tokoh: 5 peringkat, soalan teka dahulu (penjana jenis A), pendedahan fakta, simpan melalui `simpan_teroka`, sambung semula dari peringkat terakhir.
+- [ ] 4B.3 Tulis `data/rantaian.json` (BSD Lampiran C) dan bina S-23 Rantaian Ilmu: rajah SVG ringkas, sambungan dibuka dengan menjawab soalan, hanya sambungan `disahkan: true`.
+- [ ] 4B.4 Ujian di telefon: satu Perjalanan penuh, berhenti di tengah dan sambung semula, rajah boleh dibaca pada 375px, tiada skrol mendatar.
+
+### Fasa 5: Laporan guru (F-12, F-14, F-15) dan tambahan (F-07)
 - [ ] 5.1 Bina RPC `laporan_kelas` dan `laporan_fakta_lemah`, serta S-13 Laporan Kelas.
+- [ ] 5.1b Bina RPC `laporan_kekeliruan` dan `laporan_ujian`, serta tab Kekeliruan (jadual teratas dan matriks 7x7) dan tab Pra dan Pasca dalam S-13. Eksport CSV tanpa nama untuk pertandingan.
 - [ ] 5.2 Eksport CSV dengan sanitasi sel (`=`, `+`, `-`, `@`).
 - [ ] 5.3 (Tambahan) Bina Benar atau Salah (F-07) jika masa ada.
 
@@ -117,6 +145,10 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 | Kontras | Semak palette dengan alat kontras | Teks sekurang-kurangnya 4.5:1 |
 | Import 300 | Import CSV 300 baris | Semua akaun dicipta dalam kelas betul, tiada pendua |
 | Ralat rangkaian | Putuskan rangkaian di tengah sesi | Mesej jelas, keputusan dihantar semula selepas Cuba Lagi |
+| Integriti ujian (F-15) | Hantar `jawab_ujian` dua kali, semasa ujian ditutup, dengan item set lain, atau dengan medan `betul` palsu | Ditolak, atau markah tetap dikira server |
+| Kunci ujian | Pelajar cuba baca `ujian_kunci` melalui API | Tiada akses |
+| Kekeliruan (F-14) | Jawab salah dengan sengaja dalam Padan Fakta | Baris `kekeliruan` dengan tokoh dipilih bertambah; jawapan betul tidak merekod apa-apa |
+| Laporan tanpa nama | Eksport CSV Pra dan Pasca | Tiada username atau nama dalam fail |
 
 ## 7. Deployment
 
@@ -137,11 +169,14 @@ Langkah asas (untuk pemilik, bantuan AI coding tool untuk bahagian kod):
 |-----------|-----------------------------|---------|--------|
 | 6 dokumen siap dan disahkan | 21/12/2026 | Pemilik + Claude | Siap draf |
 | Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Siap 24/12 |
-| Fasa 2: game individu pertama boleh dimain | 26/12/2026 | Pemilik + AI coding tool | Belum |
-| Fasa 3: Mod Kumpulan diuji di projektor | 27/12/2026 | Pemilik | Belum |
-| Semua fungsi Wajib lulus ujian | 28/12/2026 | Pemilik | Belum |
-| Fungsi Penting siap | 30/12/2026 | Pemilik + AI coding tool | Belum |
-| Live, 300 akaun, latihan guru | 31/12/2026 | Pemilik | Belum |
+| Fasa 2: game individu pertama boleh dimain | 26/12/2026 | Pemilik + AI coding tool | Kod siap 24/12, ujian pemilik sedang berjalan |
+| Dokumen dikemas kini dengan F-14 hingga F-17 | 24/12/2026 | Pemilik + AI coding tool | Draf, menunggu pengesahan pemilik |
+| Fasa 2B: rekod kekeliruan dan Ujian Pra/Pasca berfungsi | 29/12/2026 | Pemilik + AI coding tool | Belum |
+| Fasa 3: Mod Kumpulan diuji di projektor | 31/12/2026 | Pemilik | Belum |
+| Semua fungsi Wajib lulus ujian | Januari 2027 (minggu 1) | Pemilik | Belum |
+| Fasa 4, 4B dan 5 siap | Januari 2027 (minggu 3) | Pemilik + AI coding tool | Belum |
+| Live, 300 akaun, latihan guru, Ujian Pra | Awal sesi persekolahan 2027 | Pemilik | Belum |
+| Ujian Pasca dan laporan impak | 4 hingga 6 minggu selepas Ujian Pra | Pemilik | Belum |
 
 ## 9. Serahan & Revisi
 
@@ -154,6 +189,10 @@ Revisi: pusingan semakan selepas Fasa 2 (rasa game) dan selepas Fasa 4. Add-on (
 | Risiko | Kesan | Cara kurangkan |
 |--------|-------|----------------|
 | Tempoh 10 hari ketat | Fungsi Penting mungkin lambat | Wajib siap dahulu (28/12). Penting boleh ke Januari. |
+| Skop bertambah (F-14 hingga F-17) | Masa siap lebih panjang | Fasa 2B diutamakan kerana bergantung kepada data dari hari pertama. 4B boleh ditangguh tanpa menjejaskan kajian pra dan pasca |
+| Ujian Pra dijalankan lewat (selepas pelajar bermain) | Garis dasar tidak sah, perbandingan lemah | Sekatan Main di S-04 semasa ujian dibuka; guru buka ujian pada hari pertama |
+| Soalan pra dan pasca sama | Peningkatan sebahagiannya kerana kenal soalan | Tiada maklum balas jawapan semasa Ujian Pra, susunan pilihan dikocok, jarak 4 hingga 6 minggu. Nyatakan had ini dalam laporan pertandingan |
+| Kebenaran guna data untuk pertandingan belum jelas | Data tidak boleh dilaporkan | Sahkan dengan pengetua sebelum Ujian Pra; laporkan agregat sahaja |
 | Had log masuk per IP semasa 40 pelajar serentak | Sebahagian pelajar gagal log masuk | Semak rate limit, uji dari rangkaian sekolah, log masuk berperingkat jika perlu |
 | Kebenaran penjaga lambat diterima | Pelajar tidak boleh main | Guru tanda secara berperingkat. Guru boleh guna Mod Kumpulan tanpa data pelajar sementara menunggu. |
 | Fakta dalam nota salah atau salah taip | Pelajar hafal fakta yang salah | Sahkan A.4 dengan buku teks sebelum edar kepada pelajar |

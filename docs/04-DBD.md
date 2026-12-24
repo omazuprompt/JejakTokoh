@@ -76,6 +76,12 @@ Kontras teks pada latar sekurang-kurangnya 4.5:1. Semua kombinasi di atas dipili
 - Papan pertandingan (S-16): grid 5 lajur, kotak mata besar (100 hingga 400), kotak yang telah dijawab pudar. Skor pasukan di bawah dengan warna pasukan dan nama jelas. Pemasa bulatan besar.
 - Animasi: masuk lembut (150 hingga 250ms), lencana dan naik level ada animasi ringkas CSS. Matikan jika `prefers-reduced-motion`.
 
+- Peta Jejak (S-21) [24/12/2026]: laluan berliku dalam SVG ringkas di atas latar krim, nod bulat dengan ikon dan warna tokoh, nama di bawah nod, 3 bintang emas (kosong berwarna kelabu). Nod belum diteroka: garis putus-putus. Bukan peta geografi.
+- Perjalanan Tokoh (S-22): penunjuk 5 peringkat di atas (titik bersambung). Soalan teka dahulu menggunakan gaya pilihan jawapan biasa, tetapi maklum balas berlabel "Jawapan" (bukan "Betul" atau "Salah") kerana ini mod belajar. Kad fakta didedahkan dengan animasi masuk lembut.
+- Rantaian Ilmu (S-23): nod tokoh bulat berwarna tokoh, nod bukan tokoh (contoh Abu Yusuf) kotak kelabu, anak panah guru ke murid. Sambungan belum dibuka: garis putus-putus kelabu dengan tanda soal. Di mobile, rajah menegak (atas ke bawah).
+- Ujian Pra/Pasca (S-19): tenang dan formal. Tiada XP, tiada animasi, tiada warna betul atau salah. Bar kemajuan dan butang Seterusnya, Sebelumnya, Hantar.
+- Matriks kekeliruan (S-13): grid 7x7, label tokoh dengan ikon pada baris (tokoh betul) dan lajur (tokoh dipilih). Skala warna satu hue (krim ke merah gelap) dengan nombor dalam setiap sel, supaya tidak bergantung kepada warna sahaja. Pepenjuru dikosongkan.
+
 ## 7. Ikon & Imej
 
 - Set ikon: Lucide (lesen ISC), disalin sebagai SVG inline dalam repo (tiada CDN).

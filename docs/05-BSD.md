@@ -18,6 +18,10 @@ erDiagram
   profiles ||--o{ sesi_kumpulan : "guru jalankan"
   kelas ||--o{ sesi_kumpulan : "untuk kelas"
   profiles ||--o{ log_audit : "pelaku"
+  profiles ||--o{ kekeliruan : "keliru"
+  profiles ||--o{ ujian_keputusan : "jawab ujian"
+  kelas ||--o{ ujian_kelas : "ujian dibuka"
+  profiles ||--o{ teroka_kemajuan : "teroka"
 ```
 
 Hubungan: `kelas.guru_id` rujuk `profiles.id` (guru kelas). `profiles.id` sama dengan `auth.users.id`.
@@ -114,6 +118,62 @@ Index: `(user_id, due_date)`.
 | tindakan | text | ya | tidak | - | `import`, `reset_kata_laluan`, `padam_akaun`, `tanda_kebenaran`, dan lain-lain |
 | sasaran | text | tidak | tidak | - | username atau kelas terjejas. Jangan simpan kata laluan |
 | created_at | timestamptz | ya | tidak | now() | - |
+
+### `kekeliruan` (Feature: F-14) [baharu 24/12/2026]
+| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
+|-------|-------|-------|------|---------|-----------------------|
+| user_id | uuid (rujuk profiles.id, on delete cascade) | ya | PK gabungan | - | - |
+| fakta_id | text | ya | PK gabungan | - | Regex sama dengan `kemajuan_fakta`, dalam `fakta_sah()` |
+| tokoh_dipilih | text | ya | PK gabungan | - | `^T-0[1-7]$`, mesti berbeza daripada tokoh dalam `fakta_id` |
+| kiraan | int | ya | tidak | 1 | Ditambah setiap kali kekeliruan yang sama berulang |
+| updated_at | timestamptz | ya | tidak | now() | - |
+
+Agregat, bukan satu baris setiap jawapan, supaya saiz kecil untuk free tier.
+
+### `ujian_kelas` (Feature: F-15) [baharu]
+| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
+|-------|-------|-------|------|---------|-----------------------|
+| kelas_id | uuid (rujuk kelas.id, on delete cascade) | ya | PK gabungan | - | - |
+| jenis | text | ya | PK gabungan | - | `pra`, `pasca` |
+| dibuka | boolean | ya | tidak | false | Ujian sedang dibuka untuk dijawab |
+| dibuka_pada | timestamptz | tidak | tidak | null | Kali pertama dibuka |
+| ditutup_pada | timestamptz | tidak | tidak | null | - |
+| dikemas_oleh | uuid (rujuk profiles.id) | tidak | tidak | - | Guru atau admin |
+
+### `ujian_kunci` (Feature: F-15) [baharu]
+| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
+|-------|-------|-------|------|---------|-----------------------|
+| item_id | text | ya | PK | - | Contoh `U4-01`, `U5-15` |
+| set_ujian | text | ya | tidak | - | `t4`, `t5` |
+| fakta_id | text | ya | tidak | - | Fakta yang diuji (untuk analisis setiap soalan) |
+| jawapan | smallint | ya | tidak | - | Indeks pilihan betul (0 hingga 3) mengikut susunan asal dalam `data/ujian.json` |
+
+Tiada akses langsung untuk sesiapa kecuali RPC (`security definer`). Isi daripada `supabase/ujian-kunci.sql` yang dijana bersama `data/ujian.json`.
+
+Nota kejujuran: kandungan fakta memang awam (repo dan `tokoh.json`), jadi kunci ini bukan rahsia sebenar. Integriti ujian bergantung kepada ujian dijalankan dalam kelas di bawah pengawasan guru, bukan kepada kerahsiaan kunci.
+
+### `ujian_keputusan` (Feature: F-15) [baharu]
+| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
+|-------|-------|-------|------|---------|-----------------------|
+| user_id | uuid (rujuk profiles.id, on delete cascade) | ya | PK gabungan | - | - |
+| jenis | text | ya | PK gabungan | - | `pra`, `pasca`. Satu percubaan sahaja |
+| set_ujian | text | ya | tidak | - | `t4`, `t5` (ikut `kelas.tingkatan`) |
+| skor | smallint | ya | tidak | - | Dikira server |
+| jumlah | smallint | ya | tidak | - | Bilangan soalan dalam set |
+| jawapan | jsonb | ya | tidak | - | `[{"item_id":"U4-01","pilihan":2,"betul":false}]`. `betul` diisi server |
+| tempoh_saat | int | ya | tidak | - | 1 hingga 7200 |
+| created_at | timestamptz | ya | tidak | now() | - |
+
+### `teroka_kemajuan` (Feature: F-16) [baharu]
+| Field | Jenis | Wajib | Unik | Default | Penerangan / Validasi |
+|-------|-------|-------|------|---------|-----------------------|
+| user_id | uuid (rujuk profiles.id, on delete cascade) | ya | PK gabungan | - | - |
+| tokoh_id | text | ya | PK gabungan | - | `^T-0[1-7]$` |
+| peringkat_siap | smallint | ya | tidak | 0 | 0 hingga 5 |
+| selesai_pada | timestamptz | tidak | tidak | null | Diisi apabila semua peringkat tokoh itu siap |
+| updated_at | timestamptz | ya | tidak | now() | - |
+
+Semua table baharu: RLS aktif, `grant select` kepada `authenticated` mengikut policy (kecuali `ujian_kunci`), `grant all` kepada `service_role` secara jelas (projek ini tidak memberinya secara automatik), tulis melalui RPC sahaja. SQL dalam `supabase/fasa2b.sql` (akan dibina).
 
 ### SQL skema (ringkas, untuk dijalankan dalam SQL Editor)
 
@@ -220,6 +280,11 @@ create table public.log_audit (
 | lencana_pelajar | R semua | R pelajar kelas sendiri | R rekod sendiri |
 | sesi_kumpulan | R, D semua | R, D rekod sendiri. Tulis melalui RPC `simpan_sesi_kumpulan` | tiada akses |
 | log_audit | R | tiada akses | tiada akses |
+| kekeliruan | R semua | R pelajar kelas sendiri | R rekod sendiri. Tulis melalui `simpan_sesi` |
+| ujian_kelas | R semua. Tulis melalui RPC `buka_ujian` | R kelas sendiri. Tulis melalui RPC `buka_ujian` | R kelas sendiri |
+| ujian_kunci | tiada akses langsung (RPC sahaja) | tiada akses langsung | tiada akses langsung |
+| ujian_keputusan | R semua | R pelajar kelas sendiri | R rekod sendiri. Tulis melalui RPC `jawab_ujian` |
+| teroka_kemajuan | R semua | R pelajar kelas sendiri | R rekod sendiri. Tulis melalui RPC `simpan_teroka` |
 
 ### RLS dan kebenaran (SQL)
 
@@ -308,6 +373,13 @@ Pernyataan di atas perlu diuji pada Fasa 0 (dijalankan dan diuji dengan dua akau
 | `laporan_kelas(p_kelas uuid)` | R-02 (kelas sendiri), R-01 | Per pelajar: username, nama_penuh, jumlah_sesi, jumlah_xp, purata % betul, tarikh sesi terakhir |
 | `laporan_fakta_lemah(p_kelas uuid)` | R-02 (kelas sendiri), R-01 | Agregat `kemajuan_fakta` mengikut `fakta_id`: jumlah betul, salah, % betul. Disusun dari paling lemah. Minimum 10 percubaan untuk dipaparkan. |
 | `simpan_sesi_kumpulan(p_kelas uuid, p_skop text, p_ringkasan jsonb)` | R-02, R-01 | Sahkan role dan kelas, sahkan struktur ringkasan, simpan |
+| `simpan_sesi(...)` (dikemas kini, F-14) | R-03 | Setiap objek `p_keputusan` boleh ada medan pilihan `"pilihan": "T-03"` jika `betul = false`. Jika ada dan sah (regex, bukan tokoh fakta itu), upsert `kekeliruan` (kiraan + 1). Medan tiada atau tidak sah: diabaikan, sesi tetap disimpan. |
+| `status_ujian()` | R-03 | Pulang `[{jenis, dibuka, sudah_jawab}]` bagi kelas pelajar |
+| `jawab_ujian(p_jenis text, p_jawapan jsonb, p_tempoh int)` | R-03 | Sahkan pelajar aktif, berkebenaran, ujian kelasnya dibuka, belum pernah jawab jenis itu. Set ditentukan oleh `kelas.tingkatan`. Sahkan setiap `item_id` milik set itu, setiap item dijawab sekali, `pilihan` 0 hingga 3 atau null (tidak dijawab). Kira skor dengan `ujian_kunci`, simpan, pulang `{skor, jumlah}` sahaja |
+| `buka_ujian(p_kelas uuid, p_jenis text, p_buka boolean)` | R-02 (kelas sendiri), R-01 | Buka atau tutup ujian, tulis `log_audit` |
+| `simpan_teroka(p_tokoh text, p_peringkat int)` | R-03 | Berkebenaran sahaja. `peringkat_siap = greatest(sedia ada, p_peringkat)`, `selesai_pada` jika peringkat terakhir |
+| `laporan_kekeliruan(p_kelas uuid)` | R-02 (kelas sendiri), R-01 | Agregat `kekeliruan`: (tokoh betul, tokoh dipilih, kategori, jumlah kiraan, bilangan pelajar). Pasangan dengan kurang daripada 3 pelajar disembunyikan dalam jadual teratas |
+| `laporan_ujian(p_kelas uuid default null)` | R-02 (kelas sendiri), R-01 (null = semua kelas) | Per pelajar (ID rawak tanpa nama untuk eksport): skor pra, skor pasca, beza. Ringkasan: n, purata, sisihan piawai, % meningkat. Per soalan: % betul pra dan pasca |
 
 ### Edge Functions (Deno, guna `service_role` daripada env function)
 
@@ -386,6 +458,24 @@ Jika `tarikh_main_akhir` = semalam, `streak_semasa += 1`. Jika = hari ini, tiada
 - `nama_paparan` lalai ialah nama pertama daripada `nama_penuh` (dipotong 20 aksara). Guru boleh ubah (tiada pelajar menaip nama bebas).
 - Pelajar tidak boleh ubah `username`, `kelas_id`, `role` atau status kebenaran.
 - Padam akaun guru: `kelas.guru_id` menjadi null. Admin perlu menugaskan guru lain.
+
+### 7.6 Peta Kekeliruan (F-14)
+
+- Rekod hanya untuk jawapan salah dalam sesi individu yang disimpan melalui `simpan_sesi`.
+- Laporan kelas menggabungkan rekod pelajar kelas itu. Paparan individu tidak disediakan dalam laporan kekeliruan (fokus kepada corak kelas).
+
+### 7.7 Ujian Pra dan Pasca (F-15)
+
+- Pelajar perlu `kebenaran_penjaga = true`.
+- Semasa ujian sesuatu jenis dibuka bagi kelasnya dan pelajar belum menjawab, frontend menyekat Teroka dan Main (UX). Server tidak menyekat `simpan_sesi` kerana sekatan ini untuk integriti kajian, bukan keselamatan.
+- Skor tidak menyumbang XP.
+- Pelajar yang menjawab hanya satu daripada pra atau pasca dikecualikan daripada perbandingan, tetapi dikira dalam laporan kehadiran.
+- Eksport untuk pertandingan: tiada username dan nama, hanya ID rawak setiap eksport, kelas, skor pra, skor pasca.
+
+### 7.8 Mod Teroka (F-16)
+
+- `simpan_teroka` hanya merekod peringkat siap. Tiada markah, tiada XP.
+- Bintang 2 dan 3 dikira di browser daripada `kemajuan_fakta` sendiri (BSD 7.2) dan tidak disimpan.
 
 ## 8. Migrasi Data Sedia Ada
 
@@ -576,4 +666,46 @@ Perubahan saya kepada nota (pembetulan jelas) dan perkara yang dibiarkan seperti
 | Imam Malik, karya | "Kitab al Muwattak" | "Kitab al-Muwattak" | Sahkan (kemungkinan al-Muwatta') |
 | Ahmad Ibrahim, pendidikan | "Universiti of Cambridge" | "University of Cambridge" | Betulkan |
 | `wafat_urutan_masihi` | Tiada dalam nota | 767, 795, 820, 855, 1193, 1949, 1999 | Nilai tahun Masihi anggaran untuk susunan Garis Masa sahaja, bukan daripada nota. Sahkan atau gantikan. |
+| Rantaian Ilmu: Abu Yusuf | Murid Abu Hanifah "Abu Yusuf"; guru Imam Ahmad "Abu Yusuf al-Qadhi" | Dua nilai berasingan | Sahkan sama ada orang yang sama sebelum sambungan dipaparkan (`disahkan: false` sehingga disahkan) |
 | Hijrah dalam soalan Garis Masa | Tarikh wafat dalam Hijrah (T4) dan Masihi (Ahmad Ibrahim) | Dipaparkan seperti nota | Tiada penukaran kalendar dipaparkan kepada pelajar |
+
+---
+
+# Lampiran B: Set Ujian Pra dan Pasca (`data/ujian.json`) [baharu 24/12/2026]
+
+Feature: F-15. Dijana sekali menggunakan `js/soalan.js` (jenis A dan B mengikut A.2), disemak dan diluluskan guru, kemudian dibekukan. Jangan ubah selepas Ujian Pra pertama dijalankan, kerana perbandingan memerlukan soalan yang sama.
+
+```json
+{
+  "versi": "1.0",
+  "dibekukan": null,
+  "set": {
+    "t4": [
+      { "item_id": "U4-01", "fakta_id": "T-03.karya", "jenis": "B", "soalan": "Karya: \"Al-Umm\". Siapakah tokoh ini?", "pilihan": ["Imam Abu Hanifah", "Imam Malik", "Imam as-Syafie", "Imam Ahmad bin Hanbal"] }
+    ],
+    "t5": []
+  }
+}
+```
+
+- T4: 20 soalan, sekurang-kurangnya 4 setiap tokoh, campuran jenis A dan B, semua kumpulan kategori A.1 diwakili.
+- T5: 15 soalan, 5 setiap tokoh.
+- Jawapan betul TIDAK disimpan dalam fail ini. Ia dalam `ujian_kunci` (lihat seksyen 3).
+
+# Lampiran C: Rantaian Ilmu (`data/rantaian.json`) [baharu]
+
+Feature: F-17. Setiap sambungan mesti merujuk fakta dalam `tokoh.json`.
+
+```json
+{
+  "sambungan": [
+    { "dari": "T-02", "ke": "T-03", "jenis": "guru", "sumber": "T-03.guru", "nilai": "Imam Malik bin Anas", "disahkan": true },
+    { "dari": "T-03", "ke": "T-04", "jenis": "guru", "sumber": "T-04.guru", "nilai": "Imam as-Syafie", "disahkan": true },
+    { "dari": "T-01", "ke": "Abu Yusuf", "jenis": "murid", "sumber": "T-01.murid", "nilai": "Abu Yusuf", "disahkan": true },
+    { "dari": "Abu Yusuf", "ke": "T-04", "jenis": "guru", "sumber": "T-04.guru", "nilai": "Abu Yusuf al-Qadhi", "disahkan": false }
+  ]
+}
+```
+
+Sambungan pertama dan kedua dipaparkan kerana nilainya jelas merujuk tokoh dalam data. Sambungan keempat menunggu pengesahan (A.4).
+
