@@ -52,14 +52,14 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 - [x] 0.7 Ujian RLS awal dengan dua akaun ujian (A dan B) melalui kod: A tidak boleh baca `profiles`, `sesi_main` B.
 
 ### Fasa 1: Auth dan Urus Pelajar (F-01, F-02, F-13)
-- [ ] 1.1 Bina skrin S-01 Log Masuk (F-01) mengikut AFD dan DBD. Tukar `username` kepada email dalaman sebelum panggil Auth. Sahkan domain `.invalid` diterima. Jika tidak, tukar kepada `@example.org` di seluruh projek.
-- [ ] 1.2 Bina router hash, penjaga laluan mengikut role (UX sahaja), dan pengendalian sesi/logout.
-- [ ] 1.3 Bina S-02 Tukar Kata Laluan dan RPC `selesai_tukar_kata_laluan`.
-- [ ] 1.4 Bina S-03 Notis Privasi (kandungan daripada TRD seksyen 6, boleh dibuka tanpa log masuk).
-- [ ] 1.5 Bina Edge Function `admin-import-pengguna`, `admin-reset-kata-laluan`, `admin-padam-akaun` mengikut BSD seksyen 4 (validasi, role, audit).
-- [ ] 1.6 Bina S-18 Urus Guru & Kelas (R-01) dan S-14 Urus Pelajar (R-01, R-02): import CSV dengan pengesahan, muat turun kata laluan sementara (sel disanitasi), reset kata laluan, tanda kebenaran (RPC `tanda_kebenaran`), padam akaun.
-- [ ] 1.7 Bina S-12 Dashboard Guru (pintu masuk) dan S-11 Profil (log keluar, tukar kata laluan).
-- [ ] 1.8 Ujian: pelajar tanpa kebenaran tidak boleh main (diuji melalui panggilan terus ke RPC `simpan_sesi` dan mesti ditolak server).
+- [x] 1.1 Bina skrin S-01 Log Masuk (F-01) mengikut AFD dan DBD. Tukar `username` kepada email dalaman sebelum panggil Auth. Sahkan domain `.invalid` diterima. Jika tidak, tukar kepada `@example.org` di seluruh projek.
+- [x] 1.2 Bina router hash, penjaga laluan mengikut role (UX sahaja), dan pengendalian sesi/logout.
+- [x] 1.3 Bina S-02 Tukar Kata Laluan dan RPC `selesai_tukar_kata_laluan`.
+- [x] 1.4 Bina S-03 Notis Privasi (kandungan daripada TRD seksyen 6, boleh dibuka tanpa log masuk).
+- [x] 1.5 Bina Edge Function `admin-import-pengguna`, `admin-reset-kata-laluan`, `admin-padam-akaun` mengikut BSD seksyen 4 (validasi, role, audit).
+- [x] 1.6 Bina S-18 Urus Guru & Kelas (R-01) dan S-14 Urus Pelajar (R-01, R-02): import CSV dengan pengesahan, muat turun kata laluan sementara (sel disanitasi), reset kata laluan, tanda kebenaran (RPC `tanda_kebenaran`), padam akaun.
+- [x] 1.7 Bina S-12 Dashboard Guru (pintu masuk) dan S-11 Profil (log keluar, tukar kata laluan).
+- [x] 1.8 Ujian: pelajar tanpa kebenaran tidak boleh main (diuji melalui panggilan terus ke RPC `simpan_sesi` dan mesti ditolak server).
 
 ### Fasa 2: Kandungan dan game individu (F-03, F-04, F-05, F-09)
 - [ ] 2.1 Bina modul `soalan.js`: muat `tokoh.json`, jana soalan jenis A dan B mengikut BSD Lampiran A.2 dan AFD seksyen 7. Tulis ujian unit mudah: tiada pengganggu sama dengan jawapan betul, tiada jenis B pada nilai kongsi.
@@ -136,7 +136,7 @@ Langkah asas (untuk pemilik, bantuan AI coding tool untuk bahagian kod):
 | Milestone | Tarikh sasaran (DD/MM/YYYY) | Pemilik | Status |
 |-----------|-----------------------------|---------|--------|
 | 6 dokumen siap dan disahkan | 21/12/2026 | Pemilik + Claude | Siap draf |
-| Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Fasa 0 siap 21/12 |
+| Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Siap 24/12 |
 | Fasa 2: game individu pertama boleh dimain | 26/12/2026 | Pemilik + AI coding tool | Belum |
 | Fasa 3: Mod Kumpulan diuji di projektor | 27/12/2026 | Pemilik | Belum |
 | Semua fungsi Wajib lulus ujian | 28/12/2026 | Pemilik | Belum |
