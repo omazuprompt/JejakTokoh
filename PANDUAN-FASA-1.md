@@ -30,6 +30,10 @@ Yang **belum** diuji: Supabase sebenar awak. Itu Langkah 4.
 
 **Tanda siap:** keluar satu baris `Fasa 1 SQL siap: 3 RPC dipasang.`
 
+Kemudian, dalam **New query** yang lain, jalankan `supabase/betulkan-service-role.sql` dengan cara yang sama.
+
+**Tanda siap:** lajur `selepas` = **true**. (Ini memberi Edge Function akses ke table. Sesetengah projek Supabase tidak memberinya secara automatik.)
+
 ---
 
 ## Langkah 2: Pasang 3 Edge Function
@@ -137,7 +141,7 @@ Log keluar, di skrin log masuk tekan **Notis Privasi**. Patut boleh dibaca tanpa
 |---------|-------------|------|
 | "Ralat pelayan. Cuba lagi sebentar." semasa cipta guru atau import | Function belum dipasang, atau nama salah ejaan | Semak nama di Edge Functions sama tepat dengan jadual Langkah 2 |
 | "Sambungan terputus" semasa cipta akaun | Verify JWT masih ON, atau nama function salah | Ulang bahagian OFF dalam Langkah 2 |
-| "Tiada kebenaran." untuk admin | Baris admin dalam `profiles` hilang | Jalankan semula `admin-pertama.sql` |
+| "Tiada kebenaran." untuk admin | Edge Function tiada akses ke table (Logs: `permission denied for table profiles`), atau baris admin hilang | Jalankan `betulkan-service-role.sql`. Jika masih, jalankan semula `admin-pertama.sql` |
 | Laman masih tunjuk "Sistem sedang dibina" | GitHub Pages belum kemas kini | Tunggu 2 hingga 5 minit, Ctrl+Shift+R |
 
 Untuk melihat ralat sebenar function: Supabase > Edge Functions > pilih function > tab **Logs**. Ambil tangkapan skrin dan hantar kepada Claude.

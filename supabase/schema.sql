@@ -145,6 +145,16 @@ grant delete on public.sesi_kumpulan to authenticated;
 grant execute on function public.peranan_saya(), public.kelas_saya(),
   public.guru_kelas(uuid), public.guru_pelajar(uuid) to authenticated;
 
+-- service_role (Edge Functions sahaja, kunci tidak pernah di browser):
+-- sesetengah projek Supabase tidak memberi akses ini secara automatik.
+grant usage on schema public to service_role;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+alter default privileges in schema public grant all on tables    to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
+alter default privileges in schema public grant execute on functions to service_role;
+
 -- Supabase secara lalai memberi akses kepada anon/authenticated bagi
 -- table dan function BAHARU. Matikan supaya objek baharu (RPC fasa
 -- seterusnya) tertutup sehingga diberi grant secara jelas.
