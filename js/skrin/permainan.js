@@ -108,7 +108,8 @@ function mainSiapaAku(k, pusingan, tamat) {
       const dibukaJawab = dibuka;
       const mataPusingan = ok ? MATA_PETUNJUK[dibukaJawab - 1] : 0;
       // Fakta yang diuji = petunjuk terakhir yang dibuka semasa menjawab
-      keputusan.push({ fakta_id: p.petunjuk[dibukaJawab - 1].fakta_id, betul: ok });
+      // F-14: jika salah, rekod tokoh yang dipilih (Peta Kekeliruan)
+      keputusan.push({ fakta_id: p.petunjuk[dibukaJawab - 1].fakta_id, betul: ok, ...(ok ? {} : { pilihan: dipilih.id }) });
       if (ok) { betul++; mata += mataPusingan; } else {
         const x = p.petunjuk[0];
         salah.push({ soalan: `${x.label}: ${x.nilai}`, jawapan: p.tokoh.nama });
@@ -171,7 +172,7 @@ function mainPadanFakta(k, papan, tamat) {
     const f = papan.fakta[dipilih];
     const ok = t.id === f.tokoh.id;
     jawapan.set(dipilih, { ok });
-    keputusan.push({ fakta_id: f.fakta_id, betul: ok });
+    keputusan.push({ fakta_id: f.fakta_id, betul: ok, ...(ok ? {} : { pilihan: t.id }) }); // F-14
     if (!ok) salah.push({ soalan: `${f.label}: ${f.nilai}`, jawapan: f.tokoh.nama });
 
     const el = kadFakta[dipilih];

@@ -146,9 +146,10 @@ Agregat, bukan satu baris setiap jawapan, supaya saiz kecil untuk free tier.
 | item_id | text | ya | PK | - | Contoh `U4-01`, `U5-15` |
 | set_ujian | text | ya | tidak | - | `t4`, `t5` |
 | fakta_id | text | ya | tidak | - | Fakta yang diuji (untuk analisis setiap soalan) |
-| jawapan | smallint | ya | tidak | - | Indeks pilihan betul (0 hingga 3) mengikut susunan asal dalam `data/ujian.json` |
+| bil_pilihan | smallint | ya | tidak | - | 2 hingga 4 (set T5 jenis B hanya ada 3 tokoh) |
+| jawapan | smallint | ya | tidak | - | Indeks pilihan betul (0 hingga bil_pilihan - 1) mengikut susunan asal dalam `data/ujian.json` |
 
-Tiada akses langsung untuk sesiapa kecuali RPC (`security definer`). Isi daripada `supabase/ujian-kunci.sql` yang dijana bersama `data/ujian.json`.
+Tiada akses langsung untuk sesiapa kecuali RPC (`security definer`). Isi daripada `ujian-kunci.sql` yang dijana bersama `data/ujian.json` oleh `scripts/jana-ujian.mjs`. Fail kunci TIDAK di-commit (repo awam); ia diberi terus kepada pemilik.
 
 Nota kejujuran: kandungan fakta memang awam (repo dan `tokoh.json`), jadi kunci ini bukan rahsia sebenar. Integriti ujian bergantung kepada ujian dijalankan dalam kelas di bawah pengawasan guru, bukan kepada kerahsiaan kunci.
 
@@ -386,7 +387,7 @@ Pernyataan di atas perlu diuji pada Fasa 0 (dijalankan dan diuji dengan dua akau
 | `status_ujian()` | R-03 | Pulang `[{jenis, dibuka, sudah_jawab}]` bagi kelas pelajar |
 | `jawab_ujian(p_jenis text, p_jawapan jsonb, p_tempoh int)` | R-03 | Sahkan pelajar aktif, berkebenaran, ujian kelasnya dibuka, belum pernah jawab jenis itu. Set ditentukan oleh `kelas.tingkatan`. Sahkan setiap `item_id` milik set itu, setiap item dijawab sekali, `pilihan` 0 hingga 3 atau null (tidak dijawab). Kira skor dengan `ujian_kunci`, simpan, pulang `{skor, jumlah}` sahaja |
 | `buka_ujian(p_kelas uuid, p_jenis text, p_buka boolean)` | R-02 (kelas sendiri), R-01 | Buka atau tutup ujian, tulis `log_audit` |
-| `simpan_teroka(p_tokoh text, p_peringkat int)` | R-03 | Berkebenaran sahaja. `peringkat_siap = greatest(sedia ada, p_peringkat)`, `selesai_pada` jika peringkat terakhir |
+| `simpan_teroka(p_tokoh text, p_peringkat int, p_jumlah_peringkat int)` | R-03 | Berkebenaran sahaja. `p_jumlah_peringkat` (1 hingga 5) kerana peringkat tanpa fakta dilangkau. `peringkat_siap = greatest(sedia ada, p_peringkat)`, `selesai_pada` jika peringkat terakhir |
 | `simpan_watak(p_rupa jsonb)` | R-03 | Sahkan setiap nilai dari senarai tetap, aksesori berkunci disemak dengan XP dan lencana |
 | `tukar_kelas(p_kelas text)` | R-03 | Sahkan syarat (level atau Perjalanan Tokoh selesai) |
 | `laporan_kekeliruan(p_kelas uuid)` | R-02 (kelas sendiri), R-01 | Agregat `kekeliruan`: (tokoh betul, tokoh dipilih, kategori, jumlah kiraan, bilangan pelajar). Pasangan dengan kurang daripada 3 pelajar disembunyikan dalam jadual teratas |

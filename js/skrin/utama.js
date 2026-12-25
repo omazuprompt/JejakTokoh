@@ -3,6 +3,7 @@
 import { db, logKeluar } from '../db.js';
 import { h, ikon, sibuk } from '../ui.js';
 import { bacaTertunda, cubaHantarSemula } from '../sesi.js';
+import { statusUjian, LABEL_UJIAN } from '../ujian.js';
 
 export const XP_SETIAP_LEVEL = 200; // BSD 7.1: level = 1 + floor(jumlah_xp / 200)
 
@@ -51,10 +52,25 @@ export async function paparUtama(bekas, { profil }) {
     bekas.append(kad);
   }
 
+  // F-15: ujian dibuka dan belum dijawab: wajib dijawab dahulu
+  const status = await statusUjian(profil, { segar: true });
+  const tertundaUjian = status?.find((x) => x.dibuka && !x.sudah_jawab);
+  if (tertundaUjian) {
+    const nama = LABEL_UJIAN[tertundaUjian.jenis];
+    bekas.append(h('section', { class: 'kad sorotan' },
+      h('h2', {}, ikon('list-checks', 24), ` Jawab ${nama} dahulu`),
+      h('p', {}, tertundaUjian.jenis === 'pra'
+        ? 'Guru telah membuka Ujian Pra. Jawab sebelum mula bermain supaya guru tahu tahap permulaan kelas.'
+        : 'Guru telah membuka Ujian Pasca. Jawab untuk melihat kemajuan anda.'),
+      h('p', { class: 'lembut' }, 'Kad Tokoh dan Main dibuka semula selepas anda menghantar ujian.'),
+      h('a', { href: `#/ujian?jenis=${tertundaUjian.jenis}`, class: 'butang penuh besar' }, ikon('chevron-right', 22), `Mula ${nama}`)));
+  }
+
   const { data: stat } = await db.from('statistik_pelajar')
     .select('jumlah_xp, level, streak_semasa, jumlah_sesi').eq('user_id', profil.id).maybeSingle();
   bekas.append(kadStatistik(stat));
 
+  if (tertundaUjian) return;
   const baru = !stat?.jumlah_sesi;
   bekas.append(
     h('section', { class: 'kad' },

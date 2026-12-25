@@ -6,11 +6,14 @@ const SEKSYEN = [
   ['Data apa yang dikumpul', [
     'Username (ID pelajar), nama penuh, nama paparan (nama pendek untuk papan markah), kelas, dan status kebenaran ibu bapa atau penjaga.',
     'Keputusan permainan dan kemajuan ulang kaji (contoh: bilangan jawapan betul, XP, lencana).',
+    'Apabila jawapan salah, tokoh yang anda pilih (contoh: memilih Imam Malik bagi karya Imam as-Syafie). Ini membantu guru mengetahui bahagian yang sering dikelirukan.',
+    'Jawapan dan skor Ujian Pra dan Ujian Pasca, serta kemajuan Mod Teroka.',
     'Kami TIDAK mengumpul nombor kad pengenalan, nombor telefon, alamat atau gambar.',
   ]],
   ['Tujuan', [
     'Membantu pelajar mengulang kaji tokoh dalam mata pelajaran Pendidikan Islam SPM, dan membantu guru memantau prestasi kelas.',
-    'Data tidak digunakan untuk tujuan lain, tidak dijual, dan XP tidak digunakan untuk gred rasmi.',
+    'Menilai keberkesanan Jejak Tokoh sebagai bahan bantu mengajar (perbandingan Ujian Pra dan Pasca). Hasil penilaian boleh dikongsi, contohnya dalam pertandingan inovasi atau laporan sekolah, dalam bentuk purata kelas atau tanpa nama sahaja. Nama dan username pelajar tidak didedahkan.',
+    'Data tidak digunakan untuk tujuan lain, tidak dijual, dan XP serta skor ujian tidak digunakan untuk gred rasmi.',
   ]],
   ['Siapa boleh lihat data', [
     'Pelajar: data sendiri sahaja.',
@@ -45,6 +48,6 @@ export function paparPrivasi(bekas) {
       h('h1', {}, 'Notis Privasi'),
       h('p', {}, 'Jejak Tokoh ialah bahan bantu mengajar untuk pelajar dan guru Pendidikan Islam MRSM Terendak. Notis ini menerangkan cara data anda digunakan.'),
       SEKSYEN.map(([tajuk, perenggan]) => [h('h2', {}, tajuk), h('ul', {}, perenggan.map((p) => h('li', {}, p)))]),
-      h('p', { class: 'lembut' }, 'Versi 1.0, 21/12/2026.')),
+      h('p', { class: 'lembut' }, 'Versi 1.1, 24/12/2026.')),
     h('p', { class: 'tengah' }, h('a', { href: kembali }, 'Kembali')));
 }

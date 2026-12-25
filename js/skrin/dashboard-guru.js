@@ -13,6 +13,7 @@ export async function paparDashboardGuru(bekas, { profil }) {
     h('div', { class: 'grid-menu' },
       kadMenu('#/guru/pelajar', 'users', 'Urus Pelajar', 'Import senarai, tanda kebenaran, reset kata laluan.'),
       profil.role === 'admin' ? kadMenu('#/admin/guru-kelas', 'settings', 'Urus Guru & Kelas', 'Cipta kelas dan akaun guru.') : null,
+      kadMenu('#/guru/ujian', 'list-checks', 'Ujian Pra dan Pasca', 'Buka atau tutup ujian untuk kelas anda.'),
       kadMenu('', 'trophy', 'Mod Kumpulan', '', false),
       kadMenu('', 'chart-column', 'Laporan Kelas', '', false),
       kadMenu('#/tokoh', 'layers', 'Kad Tokoh', 'Fakta 7 tokoh untuk diguna semasa mengajar.')));

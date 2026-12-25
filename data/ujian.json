@@ -1,0 +1,421 @@
+{
+  "versi": "1.0",
+  "dibekukan": null,
+  "nota": "Jawapan betul tidak disimpan dalam fail ini. Markah dikira di server.",
+  "set": {
+    "t4": [
+      {
+        "item_id": "U4-01",
+        "fakta_id": "T-03.tokoh_mazhab",
+        "jenis": "B",
+        "soalan": "Tokoh mazhab: \"Yahya bin Syarfu an-Nawawi\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Ahmad bin Hanbal",
+          "Imam Malik",
+          "Imam Abu Hanifah",
+          "Imam as-Syafie"
+        ]
+      },
+      {
+        "item_id": "U4-02",
+        "fakta_id": "T-02.tersebar",
+        "jenis": "B",
+        "soalan": "Kawasan mazhab tersebar: \"Mesir, Andalus, Tunisia dan Afrika\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Ahmad bin Hanbal",
+          "Imam Malik",
+          "Imam Abu Hanifah",
+          "Imam as-Syafie"
+        ]
+      },
+      {
+        "item_id": "U4-03",
+        "fakta_id": "T-03.guru",
+        "jenis": "B",
+        "soalan": "Guru: \"Sufian bin Uyainah\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam as-Syafie",
+          "Imam Malik",
+          "Imam Ahmad bin Hanbal",
+          "Imam Abu Hanifah"
+        ]
+      },
+      {
+        "item_id": "U4-04",
+        "fakta_id": "T-04.karya",
+        "jenis": "B",
+        "soalan": "Karya: \"Al-'Illah\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Malik",
+          "Imam as-Syafie",
+          "Imam Abu Hanifah",
+          "Imam Ahmad bin Hanbal"
+        ]
+      },
+      {
+        "item_id": "U4-05",
+        "fakta_id": "T-01.karya",
+        "jenis": "A",
+        "soalan": "Apakah antara karya Imam Abu Hanifah?",
+        "pilihan": [
+          "Kitab al-Muwattak",
+          "Al-Faraid",
+          "Al-'Illah",
+          "At-Tarikh"
+        ]
+      },
+      {
+        "item_id": "U4-06",
+        "fakta_id": "T-02.kesungguhan",
+        "jenis": "A",
+        "soalan": "Bagaimanakah kesungguhan Imam Malik menuntut ilmu?",
+        "pilihan": [
+          "Sanggup bermusafir jauh",
+          "Mendalami ilmu fiqah kerana ilmu fiqah memerlukan kemahiran dan pertimbangan akal yang mendalam dalam menguasai sesuatu hukum dengan baik",
+          "Sanggup dipukul dan diseksa dalam penjara pada zaman Khalifah al-Makmun kerana bertegas mempertahankan pendirian Al-Quran bukan makhluk",
+          "Sanggup berpanas terik dan menahan kesejukan demi menuntut ilmu"
+        ]
+      },
+      {
+        "item_id": "U4-07",
+        "fakta_id": "T-03.wafat",
+        "jenis": "A",
+        "soalan": "Bilakah Imam as-Syafie wafat?",
+        "pilihan": [
+          "241 Hijrah",
+          "179 Hijrah",
+          "150 Hijrah",
+          "204 Hijrah"
+        ]
+      },
+      {
+        "item_id": "U4-08",
+        "fakta_id": "T-01.keperibadian",
+        "jenis": "A",
+        "soalan": "Apakah antara keperibadian Imam Abu Hanifah?",
+        "pilihan": [
+          "Tinggi sifat wara' dan kuat beribadah",
+          "Sanggup berkorban harta demi menuntut ilmu",
+          "Sangat pemurah kepada fakir miskin walaupun hidup sederhana",
+          "Kuat beribadah (solat malam, puasa sunat dan selalu khatam Al-Quran)"
+        ]
+      },
+      {
+        "item_id": "U4-09",
+        "fakta_id": "T-02.wafat",
+        "jenis": "A",
+        "soalan": "Bilakah Imam Malik wafat?",
+        "pilihan": [
+          "204 Hijrah",
+          "150 Hijrah",
+          "179 Hijrah",
+          "241 Hijrah"
+        ]
+      },
+      {
+        "item_id": "U4-10",
+        "fakta_id": "T-04.kesungguhan",
+        "jenis": "B",
+        "soalan": "Kesungguhan menuntut ilmu: \"Sanggup dipukul dan diseksa dalam penjara pada zaman Khalifah al-Makmun kerana bertegas mempertahankan pendirian Al-Quran bukan makhluk\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Ahmad bin Hanbal",
+          "Imam Abu Hanifah",
+          "Imam as-Syafie",
+          "Imam Malik"
+        ]
+      },
+      {
+        "item_id": "U4-11",
+        "fakta_id": "T-01.wafat",
+        "jenis": "A",
+        "soalan": "Bilakah Imam Abu Hanifah wafat?",
+        "pilihan": [
+          "150 Hijrah",
+          "241 Hijrah",
+          "179 Hijrah",
+          "204 Hijrah"
+        ]
+      },
+      {
+        "item_id": "U4-12",
+        "fakta_id": "T-03.karya",
+        "jenis": "A",
+        "soalan": "Apakah antara karya Imam as-Syafie?",
+        "pilihan": [
+          "Al-Umm",
+          "Al-'Illah",
+          "At-Tarikh",
+          "Al-Fiqhu al-Akbar"
+        ]
+      },
+      {
+        "item_id": "U4-13",
+        "fakta_id": "T-01.tersebar",
+        "jenis": "B",
+        "soalan": "Kawasan mazhab tersebar: \"Seluruh Asia Tengah dan Eropah\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Malik",
+          "Imam as-Syafie",
+          "Imam Abu Hanifah",
+          "Imam Ahmad bin Hanbal"
+        ]
+      },
+      {
+        "item_id": "U4-14",
+        "fakta_id": "T-02.karya",
+        "jenis": "A",
+        "soalan": "Apakah antara karya Imam Malik?",
+        "pilihan": [
+          "Kitab al-Muwattak",
+          "Al-Umm",
+          "Al-Musnad",
+          "Al-A'limu wal-Mutaalim"
+        ]
+      },
+      {
+        "item_id": "U4-15",
+        "fakta_id": "T-04.guru",
+        "jenis": "A",
+        "soalan": "Siapakah antara guru Imam Ahmad bin Hanbal?",
+        "pilihan": [
+          "Abu Yusuf al-Qadhi",
+          "Hammad bin Abi Sulaiman",
+          "Sufian bin Uyainah",
+          "Imam Malik bin Anas"
+        ]
+      },
+      {
+        "item_id": "U4-16",
+        "fakta_id": "T-04.tersebar",
+        "jenis": "A",
+        "soalan": "Di manakah mazhab Imam Ahmad bin Hanbal tersebar?",
+        "pilihan": [
+          "Baghdad, Mesir dan Najd",
+          "Mesir, Andalus, Tunisia dan Afrika",
+          "Mesir, Iraq, Parsi, Syiria, Malaysia, China, Indonesia, Brunei, Pakistan dan India",
+          "Seluruh Asia Tengah dan Eropah"
+        ]
+      },
+      {
+        "item_id": "U4-17",
+        "fakta_id": "T-01.guru",
+        "jenis": "B",
+        "soalan": "Guru: \"Hammad bin Abi Sulaiman\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Imam Malik",
+          "Imam as-Syafie",
+          "Imam Ahmad bin Hanbal",
+          "Imam Abu Hanifah"
+        ]
+      },
+      {
+        "item_id": "U4-18",
+        "fakta_id": "T-04.nama_penuh",
+        "jenis": "A",
+        "soalan": "Apakah nama penuh Imam Ahmad bin Hanbal?",
+        "pilihan": [
+          "Muhammad bin Idris as-Syafie",
+          "Ahmad bin Muhammad bin Hambal",
+          "Nu'man bin Tsabit al-Kufi",
+          "Malik bin Anas al-Madani"
+        ]
+      },
+      {
+        "item_id": "U4-19",
+        "fakta_id": "T-02.lahir",
+        "jenis": "A",
+        "soalan": "Bilakah Imam Malik dilahirkan?",
+        "pilihan": [
+          "150 Hijrah di Gaza",
+          "80 Hijrah di Kufah",
+          "93 Hijrah di Madinah",
+          "164 Hijrah di Baghdad"
+        ]
+      },
+      {
+        "item_id": "U4-20",
+        "fakta_id": "T-03.keperibadian",
+        "jenis": "A",
+        "soalan": "Apakah antara keperibadian Imam as-Syafie?",
+        "pilihan": [
+          "Kuat beribadah nawafil",
+          "Sangat memuliakan ilmu pengetahuan",
+          "Banyak membaca dan menghafaz Al-Quran sejak berusia 9 tahun",
+          "Berani menegakkan kebenaran ketika difitnah oleh puak Syiah dan berdepan khalifah Harun al-Rashid"
+        ]
+      }
+    ],
+    "t5": [
+      {
+        "item_id": "U5-01",
+        "fakta_id": "T-05.nama_penuh",
+        "jenis": "A",
+        "soalan": "Apakah nama penuh Solehuddin al-Ayubi?",
+        "pilihan": [
+          "Nu'man bin Tsabit al-Kufi",
+          "Ahmad bin Muhammad Ibrahim",
+          "Yusuf bin Ayyub bin Syazi",
+          "Hasan bin Ahmad bin Abdul Rahman Muhammad al-Banna"
+        ]
+      },
+      {
+        "item_id": "U5-02",
+        "fakta_id": "T-07.nama_penuh",
+        "jenis": "A",
+        "soalan": "Apakah nama penuh Ahmad Ibrahim?",
+        "pilihan": [
+          "Ahmad bin Muhammad Ibrahim",
+          "Muhammad bin Idris as-Syafie",
+          "Hasan bin Ahmad bin Abdul Rahman Muhammad al-Banna",
+          "Yusuf bin Ayyub bin Syazi"
+        ]
+      },
+      {
+        "item_id": "U5-03",
+        "fakta_id": "T-05.akhlak",
+        "jenis": "B",
+        "soalan": "Akhlak: \"Menghormati para ulama\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Hassan al-Banna",
+          "Ahmad Ibrahim",
+          "Solehuddin al-Ayubi"
+        ]
+      },
+      {
+        "item_id": "U5-04",
+        "fakta_id": "T-07.wafat",
+        "jenis": "A",
+        "soalan": "Bilakah Ahmad Ibrahim wafat?",
+        "pilihan": [
+          "179 Hijrah",
+          "150 Hijrah",
+          "17 April 1999",
+          "241 Hijrah"
+        ]
+      },
+      {
+        "item_id": "U5-05",
+        "fakta_id": "T-07.karya",
+        "jenis": "B",
+        "soalan": "Karya: \"Islamic Law in Malaysia\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Hassan al-Banna",
+          "Solehuddin al-Ayubi",
+          "Ahmad Ibrahim"
+        ]
+      },
+      {
+        "item_id": "U5-06",
+        "fakta_id": "T-06.karya",
+        "jenis": "B",
+        "soalan": "Karya: \"Al-Ma'thurat\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Solehuddin al-Ayubi",
+          "Hassan al-Banna",
+          "Ahmad Ibrahim"
+        ]
+      },
+      {
+        "item_id": "U5-07",
+        "fakta_id": "T-07.akhlak",
+        "jenis": "B",
+        "soalan": "Akhlak: \"Menjaga etika keadilan ketika mengendalikan kes perbicaraan\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Hassan al-Banna",
+          "Ahmad Ibrahim",
+          "Solehuddin al-Ayubi"
+        ]
+      },
+      {
+        "item_id": "U5-08",
+        "fakta_id": "T-06.akhlak",
+        "jenis": "B",
+        "soalan": "Akhlak: \"Memuliakan orang yang warak dan soleh\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Hassan al-Banna",
+          "Ahmad Ibrahim",
+          "Solehuddin al-Ayubi"
+        ]
+      },
+      {
+        "item_id": "U5-09",
+        "fakta_id": "T-06.guru",
+        "jenis": "A",
+        "soalan": "Siapakah antara guru Hassan al-Banna?",
+        "pilihan": [
+          "Ata' bin Yasar",
+          "Syeikh Muhammad Zahran",
+          "Muslim Khalid az-Zanji",
+          "Imam as-Syafie"
+        ]
+      },
+      {
+        "item_id": "U5-10",
+        "fakta_id": "T-05.sumbangan",
+        "jenis": "B",
+        "soalan": "Sumbangan: \"Pentadbiran: menyediakan gedung ubatan supaya ubat diagihkan mengikut gred kepada pesakit\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Ahmad Ibrahim",
+          "Hassan al-Banna",
+          "Solehuddin al-Ayubi"
+        ]
+      },
+      {
+        "item_id": "U5-11",
+        "fakta_id": "T-07.pekerjaan",
+        "jenis": "B",
+        "soalan": "Pekerjaan: \"Hakim Mahkamah Rayuan dan Mahkamah Syariah\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Solehuddin al-Ayubi",
+          "Ahmad Ibrahim",
+          "Hassan al-Banna"
+        ]
+      },
+      {
+        "item_id": "U5-12",
+        "fakta_id": "T-06.organisasi",
+        "jenis": "B",
+        "soalan": "Organisasi: \"Mengasaskan pertubuhan Ikhwanul Muslimin\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Ahmad Ibrahim",
+          "Hassan al-Banna",
+          "Solehuddin al-Ayubi"
+        ]
+      },
+      {
+        "item_id": "U5-13",
+        "fakta_id": "T-06.lahir",
+        "jenis": "A",
+        "soalan": "Bilakah Hassan al-Banna dilahirkan?",
+        "pilihan": [
+          "532 Hijrah",
+          "80 Hijrah di Kufah",
+          "25 Syaaban 1323 Hijrah / 14 Oktober 1906 Masihi",
+          "93 Hijrah di Madinah"
+        ]
+      },
+      {
+        "item_id": "U5-14",
+        "fakta_id": "T-05.guru",
+        "jenis": "B",
+        "soalan": "Guru: \"Ali bin al-Hasan bin Hibatullah bin Asakir ad-Damasyqi\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Solehuddin al-Ayubi",
+          "Ahmad Ibrahim",
+          "Hassan al-Banna"
+        ]
+      },
+      {
+        "item_id": "U5-15",
+        "fakta_id": "T-05.jawatan",
+        "jenis": "B",
+        "soalan": "Jawatan: \"Pemerintah bagi Kerajaan al-Ayyubiyyah\". Siapakah tokoh ini?",
+        "pilihan": [
+          "Solehuddin al-Ayubi",
+          "Ahmad Ibrahim",
+          "Hassan al-Banna"
+        ]
+      }
+    ]
+  }
+}

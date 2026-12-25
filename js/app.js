@@ -15,6 +15,9 @@ import { paparKadTokoh, paparButiranTokoh } from './skrin/kad-tokoh.js';
 import { paparPilihPermainan } from './skrin/pilih-permainan.js';
 import { paparPermainan } from './skrin/permainan.js';
 import { paparKeputusan } from './skrin/keputusan.js';
+import { paparUjian } from './skrin/ujian.js';
+import { paparUrusUjian } from './skrin/urus-ujian.js';
+import { ujianTertunda } from './ujian.js';
 
 const SEMUA = ['admin', 'guru', 'pelajar'];
 const GURU = ['admin', 'guru'];
@@ -31,6 +34,8 @@ const LALUAN = {
   'main':              { peranan: ['pelajar'], papar: paparPilihPermainan, tajuk: 'Main' },
   'main/sesi':         { peranan: ['pelajar'], papar: paparPermainan, tajuk: 'Permainan', fokus: true },
   'main/keputusan':    { peranan: ['pelajar'], papar: paparKeputusan, tajuk: 'Keputusan' },
+  'ujian':             { peranan: ['pelajar'], papar: paparUjian, tajuk: 'Ujian', fokus: true },
+  'guru/ujian':        { peranan: GURU, papar: paparUrusUjian, tajuk: 'Urus Ujian' },
   'guru':              { peranan: GURU, papar: paparDashboardGuru, tajuk: 'Dashboard' },
   'guru/pelajar':      { peranan: GURU, papar: paparUrusPelajar, tajuk: 'Urus Pelajar' },
   'admin/guru-kelas':  { peranan: ['admin'], papar: paparUrusGuruKelas, tajuk: 'Urus Guru & Kelas' },
@@ -63,6 +68,12 @@ async function navigasi() {
     if (!def.peranan.includes(profil.role)) { location.hash = lamanUtamaUntuk(profil); return; }
   }
   if (laluan === 'log-masuk' && profil?.aktif) { location.hash = lamanUtamaUntuk(profil); return; }
+  // F-15: semasa Ujian Pra/Pasca dibuka dan belum dijawab, Kad Tokoh dan Main disekat (integriti kajian, UX sahaja)
+  if (profil?.role === 'pelajar' && /^(main|tokoh)/.test(laluan) && await ujianTertunda(profil)) {
+    if (nombor === kiraanNavigasi) location.hash = '#/utama';
+    return;
+  }
+  if (nombor !== kiraanNavigasi) return;
 
   document.title = `${def.tajuk} - Jejak Tokoh`;
   const kandungan = h('main', { id: 'kandungan', class: profil && !def.awam && profil.role !== 'pelajar' ? 'bekas lebar' : (def.fokus ? 'bekas fokus' : 'bekas'), tabindex: '-1' });
@@ -102,6 +113,7 @@ function binaKerangka(profil, laluan, def) {
     h('nav', { class: 'nav-atas', 'aria-label': 'Menu guru' },
       pautan('#/guru', 'Dashboard', 'house', laluan === 'guru'),
       pautan('#/guru/pelajar', 'Urus Pelajar', 'users', laluan === 'guru/pelajar'),
+      pautan('#/guru/ujian', 'Ujian', 'list-checks', laluan === 'guru/ujian'),
       pautan('#/tokoh', 'Kad Tokoh', 'layers', laluan.startsWith('tokoh')),
       profil.role === 'admin' ? pautan('#/admin/guru-kelas', 'Guru & Kelas', 'settings', laluan === 'admin/guru-kelas') : null,
       pautan('#/profil', 'Profil', 'user', laluan === 'profil'),

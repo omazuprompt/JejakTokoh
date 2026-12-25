@@ -209,3 +209,22 @@ ul.senarai-salah li:last-child { border-bottom: 0; }
 .lencana { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .bulatan-lencana { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #FEF3C7; border: 3px solid var(--emas); animation: masuk .25s ease-out; }
 .kotak-ralat h2 { margin-top: 0; }
+
+/* ---------- Fasa 2B: Ujian Pra/Pasca (S-19, S-20) ---------- */
+.kad.sorotan { border-left: 6px solid var(--teal); background: #F0FDFA; }
+.soalan-ujian { border: 1px solid var(--garis); margin: 0 0 12px; }
+.soalan-ujian legend { font-size: 18px; font-weight: 700; line-height: 1.4; padding: 0; margin-bottom: 14px; overflow-wrap: anywhere; float: left; width: 100%; }
+.senarai-pilihan-ujian { clear: both; display: grid; gap: 10px; }
+.pilihan-ujian { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 12px 14px; border: 2px solid var(--garis); border-radius: var(--jejari); background: var(--putih); cursor: pointer; overflow-wrap: anywhere; line-height: 1.4; }
+.pilihan-ujian input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pilihan-ujian .huruf { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--kelabu); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.pilihan-ujian:has(input:checked) { border-color: var(--teal); background: #F0FDFA; }
+.pilihan-ujian:has(input:checked) .huruf { background: var(--teal); border-color: var(--teal); color: var(--putih); }
+.pilihan-ujian:has(input:focus-visible) { outline: 3px solid var(--emas); outline-offset: 2px; }
+.nav-ujian { justify-content: space-between; }
+.nav-ujian button { flex: 1; }
+.masa-ujian { display: block; margin-top: 4px; font-size: 12px; }
+.senarai-ujian { list-style: none; padding: 0; margin: 0; }
+.baris-ujian { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--garis); }
+.baris-ujian:last-child { border-bottom: 0; }
+.baris-ujian button { flex-shrink: 0; }

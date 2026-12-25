@@ -36,7 +36,13 @@ test('jenis A: jawapan betul milik tokoh, tiada pengganggu sama dengan jawapan a
       const nilaiTokoh = new Set(t.fakta[k].map(normal));
       for (const p of s.pilihan.filter((p) => !p.betul)) {
         assert.ok(!nilaiTokoh.has(normal(p.teks)), `pengganggu "${p.teks}" milik ${t.id}.${k}`);
+        // F-14: pengganggu membawa tokoh pemilik yang benar-benar ada nilai itu
+        assert.match(p.tokoh_id, /^T-0[1-7]$/);
+        assert.notEqual(p.tokoh_id, t.id);
+        const pemilik = data.tokoh.find((x) => x.id === p.tokoh_id);
+        assert.ok((pemilik.fakta[k] ?? []).includes(p.teks), `${p.teks} bukan milik ${p.tokoh_id}`);
       }
+      assert.equal(betul[0].tokoh_id, t.id);
       assert.equal(new Set(s.pilihan.map((p) => normal(p.teks))).size, s.pilihan.length, 'pilihan berulang');
       assert.ok(s.pilihan.length >= 2 && s.pilihan.length <= 4);
       assert.match(s.fakta_id, REGEX_FAKTA);

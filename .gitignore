@@ -8,3 +8,7 @@ node_modules/
 
 # Fail contoh data palsu untuk ujian sahaja
 !supabase/ujian/pelajar-ujian.csv
+
+# Kunci jawapan ujian: JANGAN commit
+kunci-ujian/
+supabase/ujian-kunci.sql

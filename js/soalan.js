@@ -101,6 +101,7 @@ export function janaSoalanA(data, skop, tokoh, kategori, rng = Math.random, nila
   const jawapan = nilaiBetul ?? pilihSatu(nilaiTokoh, rng);
   const larangan = new Set(nilaiTokoh.map(normal));
 
+  // Setiap pengganggu membawa tokoh pemiliknya (F-14: jika dipilih, tokoh itu direkod sebagai kekeliruan)
   const kumpulPengganggu = (senarai) => {
     const lihat = new Set();
     const hasil = [];
@@ -110,7 +111,7 @@ export function janaSoalanA(data, skop, tokoh, kategori, rng = Math.random, nila
         const n = normal(v);
         if (larangan.has(n) || lihat.has(n)) continue;
         lihat.add(n);
-        hasil.push(v);
+        hasil.push({ teks: v, tokoh_id: t.id });
       }
     }
     return hasil;
@@ -118,7 +119,7 @@ export function janaSoalanA(data, skop, tokoh, kategori, rng = Math.random, nila
   let pengganggu = kumpulPengganggu(tokohDalamSkop(data, skop));
   if (pengganggu.length < 3) {
     // A.2 peraturan 1: ambil daripada skop semua jika tidak cukup
-    const tambahan = kumpulPengganggu(data.tokoh).filter((v) => !pengganggu.some((p) => normal(p) === normal(v)));
+    const tambahan = kumpulPengganggu(data.tokoh).filter((v) => !pengganggu.some((p) => normal(p.teks) === normal(v.teks)));
     pengganggu = [...pengganggu, ...kocok(tambahan, rng)];
   }
   pengganggu = kocok(pengganggu, rng).slice(0, 3);
@@ -131,7 +132,7 @@ export function janaSoalanA(data, skop, tokoh, kategori, rng = Math.random, nila
     kategori,
     soalan: KATEGORI[kategori].tanya.replace('{T}', tokoh.nama),
     jawapan,
-    pilihan: kocok([{ teks: jawapan, betul: true }, ...pengganggu.map((teks) => ({ teks, betul: false }))], rng),
+    pilihan: kocok([{ teks: jawapan, betul: true, tokoh_id: tokoh.id }, ...pengganggu.map((p) => ({ ...p, betul: false }))], rng),
   };
 }
 
