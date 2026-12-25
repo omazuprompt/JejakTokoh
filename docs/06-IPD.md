@@ -90,7 +90,7 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 ### Fasa 2B: Asas data inovasi (F-14 rekod, F-15)
 - [ ] 2B.1 Tambah `pilihan` (tokoh yang dipilih) dalam keputusan setiap jawapan salah di Siapa Aku?, Padan Fakta dan penjana jenis A (pemilik pengganggu). Kemas kini ujian unit.
 - [ ] 2B.2 `supabase/fasa2b.sql`: table `kekeliruan`, `ujian_kelas`, `ujian_kunci`, `ujian_keputusan`, `teroka_kemajuan` (BSD seksyen 3) dengan RLS, grant `authenticated` dan `service_role` secara jelas. Kemas kini `simpan_sesi` (upsert `kekeliruan`). RPC `status_ujian`, `jawab_ujian`, `buka_ujian`, `simpan_teroka`.
-- [ ] 2B.3 Skrip jana `data/ujian.json` dan `supabase/ujian-kunci.sql` daripada penjana soalan. Pemilik menyemak dan meluluskan set soalan, kemudian dibekukan.
+- [x] 2B.3 Skrip jana `data/ujian.json` dan `supabase/ujian-kunci.sql` daripada penjana soalan. Pemilik menyemak dan meluluskan set soalan, kemudian dibekukan. (Diluluskan dan dibekukan 25/12/2026.)
 - [ ] 2B.4 Bina S-20 Urus Ujian (guru) dan S-19 Ujian (pelajar), serta kotak "Jawab Ujian Pra dahulu" dan sekatan Main di S-04.
 - [ ] 2B.5 Kemas kini S-03 Notis Privasi (TRD seksyen 6).
 - [ ] 2B.6 Ujian: pilihan salah direkod dalam `kekeliruan`; pelajar tidak boleh jawab ujian dua kali, ujian tertutup, atau set tingkatan lain; pelajar tidak boleh baca `ujian_kunci`; markah dikira server walaupun client menghantar `betul: true`; guru tidak boleh buka ujian kelas lain.

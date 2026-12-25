@@ -1,7 +1,7 @@
 {
   "versi": "1.0",
-  "dibekukan": null,
-  "nota": "Jawapan betul tidak disimpan dalam fail ini. Markah dikira di server.",
+  "dibekukan": "2026-12-25",
+  "nota": "Jawapan betul tidak disimpan dalam fail ini. Markah dikira di server. Set ini diluluskan guru dan DIBEKUKAN pada 25/12/2026: jangan ubah, kerana Ujian Pra dan Pasca mesti guna soalan yang sama.",
   "set": {
     "t4": [
       {
