@@ -88,12 +88,12 @@ Anggaran ialah jam kerja campuran (AI coding dan semakan pemilik). Masa pemilik 
 - [ ] 2.7 Ujian di telefon sebenar: satu sesi penuh setiap game, pastikan tiada skrol mendatar.
 
 ### Fasa 2B: Asas data inovasi (F-14 rekod, F-15)
-- [ ] 2B.1 Tambah `pilihan` (tokoh yang dipilih) dalam keputusan setiap jawapan salah di Siapa Aku?, Padan Fakta dan penjana jenis A (pemilik pengganggu). Kemas kini ujian unit.
-- [ ] 2B.2 `supabase/fasa2b.sql`: table `kekeliruan`, `ujian_kelas`, `ujian_kunci`, `ujian_keputusan`, `teroka_kemajuan` (BSD seksyen 3) dengan RLS, grant `authenticated` dan `service_role` secara jelas. Kemas kini `simpan_sesi` (upsert `kekeliruan`). RPC `status_ujian`, `jawab_ujian`, `buka_ujian`, `simpan_teroka`.
+- [x] 2B.1 Tambah `pilihan` (tokoh yang dipilih) dalam keputusan setiap jawapan salah di Siapa Aku?, Padan Fakta dan penjana jenis A (pemilik pengganggu). Kemas kini ujian unit.
+- [x] 2B.2 `supabase/fasa2b.sql`: table `kekeliruan`, `ujian_kelas`, `ujian_kunci`, `ujian_keputusan`, `teroka_kemajuan` (BSD seksyen 3) dengan RLS, grant `authenticated` dan `service_role` secara jelas. Kemas kini `simpan_sesi` (upsert `kekeliruan`). RPC `status_ujian`, `jawab_ujian`, `buka_ujian`, `simpan_teroka`.
 - [x] 2B.3 Skrip jana `data/ujian.json` dan `supabase/ujian-kunci.sql` daripada penjana soalan. Pemilik menyemak dan meluluskan set soalan, kemudian dibekukan. (Diluluskan dan dibekukan 25/12/2026.)
-- [ ] 2B.4 Bina S-20 Urus Ujian (guru) dan S-19 Ujian (pelajar), serta kotak "Jawab Ujian Pra dahulu" dan sekatan Main di S-04.
-- [ ] 2B.5 Kemas kini S-03 Notis Privasi (TRD seksyen 6).
-- [ ] 2B.6 Ujian: pilihan salah direkod dalam `kekeliruan`; pelajar tidak boleh jawab ujian dua kali, ujian tertutup, atau set tingkatan lain; pelajar tidak boleh baca `ujian_kunci`; markah dikira server walaupun client menghantar `betul: true`; guru tidak boleh buka ujian kelas lain.
+- [x] 2B.4 Bina S-20 Urus Ujian (guru) dan S-19 Ujian (pelajar), serta kotak "Jawab Ujian Pra dahulu" dan sekatan Main di S-04.
+- [x] 2B.5 Kemas kini S-03 Notis Privasi (TRD seksyen 6).
+- [x] 2B.6 Ujian: pilihan salah direkod dalam `kekeliruan`; pelajar tidak boleh jawab ujian dua kali, ujian tertutup, atau set tingkatan lain; pelajar tidak boleh baca `ujian_kunci`; markah dikira server walaupun client menghantar `betul: true`; guru tidak boleh buka ujian kelas lain.
 
 ### Fasa 3: Mod Kumpulan (F-10)
 - [ ] 3.1 Bina S-15 Persediaan Kumpulan: skop, 2 hingga 6 nama pasukan (amaran guna nama pasukan), pemasa.
@@ -191,8 +191,8 @@ Langkah asas (untuk pemilik, bantuan AI coding tool untuk bahagian kod):
 | 6 dokumen siap dan disahkan | 21/12/2026 | Pemilik + Claude | Siap draf |
 | Fasa 0 dan 1: login dan urus pelajar berfungsi | 24/12/2026 | Pemilik + AI coding tool | Siap 24/12 |
 | Fasa 2: game individu pertama boleh dimain | 26/12/2026 | Pemilik + AI coding tool | Kod siap 24/12, ujian pemilik sedang berjalan |
-| Dokumen dikemas kini dengan F-14 hingga F-17 | 24/12/2026 | Pemilik + AI coding tool | Draf, menunggu pengesahan pemilik |
-| Fasa 2B: rekod kekeliruan dan Ujian Pra/Pasca berfungsi | 29/12/2026 | Pemilik + AI coding tool | Belum |
+| Dokumen dikemas kini dengan F-14 hingga F-21 (v1.2) | 24/12/2026 | Pemilik + AI coding tool | Disahkan pemilik 25/12/2026 |
+| Fasa 2B: rekod kekeliruan dan Ujian Pra/Pasca berfungsi | 29/12/2026 | Pemilik + AI coding tool | Siap 25/12/2026 (diuji pemilik di Supabase sebenar) |
 | Fasa 3: Mod Kumpulan diuji di projektor | 31/12/2026 | Pemilik | Belum |
 | Semua fungsi Wajib lulus ujian | Januari 2027 (minggu 1) | Pemilik | Belum |
 | Fasa 4, 4B dan 5 siap | Januari 2027 (minggu 3) | Pemilik + AI coding tool | Belum |
